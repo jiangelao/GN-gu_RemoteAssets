@@ -3,18 +3,18 @@
   "file_count": 1,
   "assets": [
     {
-      "name": "ParticleLinearGather",
+      "name": "\u6db2\u6ef4\u9644\u7740\u6a21\u62df",
       "id_type": "NODETREE",
       "files": [
-        "\u7c92\u5b50\u7ebf\u6027\u805a\u96c6.blend"
+        "\u6c34\u6ef4\u9644\u7740.blend"
       ],
       "bl_versions": {
         "min": "5.2"
       },
       "meta": {
-        "catalog_id": "c0944e9c-00f8-4b0e-b990-2ee08da4079b",
+        "catalog_id": "d59f6856-4c12-4967-9b7f-03ce05e08489",
         "author": "\u51e0\u4f55\u8282\u70b9\u5495",
-        "description": "test",
+        "description": "\u6a21\u62df\u6db2\u4f53\u5728\u7269\u4f53\u8868\u9762\u9644\u7740\u6d41\u52a8",
         "properties": [
           {
             "name": "type",
@@ -32,11 +32,11 @@
   ],
   "files": [
     {
-      "path": "\u7c92\u5b50\u7ebf\u6027\u805a\u96c6.blend",
-      "size_in_bytes": 136398,
-      "hash": "SHA256:94e17e2c33fb3863389b4ecea485f99a6e465bac5619e7b4f13f41fb6ed39547",
+      "path": "\u6c34\u6ef4\u9644\u7740.blend",
+      "size_in_bytes": 384556,
+      "hash": "SHA256:e630ad41d9fd4df30c7b0970feb6a52dbd27b6c75b5c513c9a8d478beefe7c05",
       "blender_version": "5.2.44",
-      "url": "%E7%B2%92%E5%AD%90%E7%BA%BF%E6%80%A7%E8%81%9A%E9%9B%86.blend"
+      "url": "%E6%B0%B4%E6%BB%B4%E9%99%84%E7%9D%80.blend"
     }
   ]
 }
