@@ -7,3 +7,5 @@
 VERSION 1
 
 d59f6856-4c12-4967-9b7f-03ce05e08489:GN-guAssets:GN-guAssets
+1828a8c0-1247-40fe-a8a9-ca65e0d42921:GN-guAssets/模拟类:GN-guAssets-模拟类
+79bf9673-6d46-432f-9b94-5d93337c9e04:GN-guAssets/特效类:GN-guAssets-特效类

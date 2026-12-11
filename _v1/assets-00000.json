@@ -1,12 +1,74 @@
 {
-  "asset_count": 1,
-  "file_count": 1,
+  "asset_count": 8,
+  "file_count": 8,
   "assets": [
     {
-      "name": "\u6db2\u6ef4\u9644\u7740\u6a21\u62df",
+      "name": "3D\u706b\u7130",
       "id_type": "NODETREE",
       "files": [
-        "\u6c34\u6ef4\u9644\u7740.blend"
+        "AssetsFiles/3d\u706b\u7130.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "meta": {
+        "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
+        "author": "\u51e0\u4f55\u8282\u70b9\u5495",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          },
+          {
+            "name": "geometry_node_asset_traits_flag",
+            "type": "IDP_INT",
+            "value": 64
+          }
+        ]
+      }
+    },
+    {
+      "name": "\u51bb\u7ed3\u6a21\u62df",
+      "id_type": "NODETREE",
+      "files": [
+        "AssetsFiles/\u51bb\u7ed3\u6a21\u62df.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "thumbnail": {
+        "url": "AssetsFiles/%E5%86%BB%E7%BB%93%E6%A8%A1%E6%8B%9F_thumbnails/Nodetree/.webp",
+        "hash": "SHA256:bea01f9099835b6217936f02573811a70c64f5818b38e0c555f4f45858084f4b"
+      },
+      "meta": {
+        "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
+        "author": "\u51e0\u4f55\u8282\u70b9\u5495",
+        "description": "\u51bb\u7ed3\u6a21\u62df",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          },
+          {
+            "name": "geometry_node_asset_traits_flag",
+            "type": "IDP_INT",
+            "value": 64
+          },
+          {
+            "name": "node_tool_idname",
+            "type": "IDP_STRING",
+            "value": "geometry._"
+          }
+        ]
+      }
+    },
+    {
+      "name": "\u6c34\u6ef4\u6ed1\u843d\u6a21\u62df",
+      "id_type": "NODETREE",
+      "files": [
+        "AssetsFiles/\u6c34\u6ef4\u9644\u7740.blend"
       ],
       "bl_versions": {
         "min": "5.2"
@@ -28,15 +90,219 @@
           }
         ]
       }
+    },
+    {
+      "name": "\u70df\u96fe\u6a21\u62df",
+      "id_type": "NODETREE",
+      "files": [
+        "AssetsFiles/\u70df\u96fe\u6a21\u62df.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "meta": {
+        "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
+        "author": "\u96c6\u5408\u8282\u70b9\u5495",
+        "description": "\u70df\u96fe\u6a21\u62df\uff0c\u81ea\u5e26\u78b0\u649e\u4ea4\u4e92",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          },
+          {
+            "name": "geometry_node_asset_traits_flag",
+            "type": "IDP_INT",
+            "value": 64
+          },
+          {
+            "name": "node_tool_idname",
+            "type": "IDP_STRING",
+            "value": "geometry._"
+          }
+        ]
+      }
+    },
+    {
+      "name": "\u79ef\u96ea\u751f\u6210",
+      "id_type": "NODETREE",
+      "files": [
+        "AssetsFiles/\u79ef\u96ea\u751f\u6210.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "meta": {
+        "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
+        "author": "\u51e0\u4f55\u8282\u70b9\u5495",
+        "description": "\u6a21\u62df\u79ef\u96ea\u8986\u76d6\u7269\u4f53\u8868\u9762",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          },
+          {
+            "name": "geometry_node_asset_traits_flag",
+            "type": "IDP_INT",
+            "value": 64
+          },
+          {
+            "name": "node_tool_idname",
+            "type": "IDP_STRING",
+            "value": "geometry._"
+          }
+        ]
+      }
+    },
+    {
+      "name": "\u7c92\u5b50\u7f15\u6761",
+      "id_type": "NODETREE",
+      "files": [
+        "AssetsFiles/\u7c92\u5b50\u7f15\u6761.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "meta": {
+        "catalog_id": "79bf9673-6d46-432f-9b94-5d93337c9e04",
+        "author": "\u51e0\u4f55\u8282\u70b9\u5495",
+        "description": "\u4e00\u7f15\u4e1d\u5e26\u72b6\u7684\u7c92\u5b50\uff0c\u88c5\u9970\u7279\u6548",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          },
+          {
+            "name": "geometry_node_asset_traits_flag",
+            "type": "IDP_INT",
+            "value": 64
+          }
+        ]
+      }
+    },
+    {
+      "name": "\u95ea\u7535\u9644\u7740",
+      "id_type": "NODETREE",
+      "files": [
+        "AssetsFiles/\u95ea\u7535\u9644\u7740.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "meta": {
+        "catalog_id": "79bf9673-6d46-432f-9b94-5d93337c9e04",
+        "author": "\u51e0\u4f55\u8282\u70b9\u5495",
+        "description": "\u6e38\u79bb\u7535\u5f27\u3001\u7535\u706b\u82b1\u3001\u7535\u51fb\u6a21\u62df",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          },
+          {
+            "name": "geometry_node_asset_traits_flag",
+            "type": "IDP_INT",
+            "value": 64
+          },
+          {
+            "name": "node_tool_idname",
+            "type": "IDP_STRING",
+            "value": "geometry._"
+          }
+        ]
+      }
+    },
+    {
+      "name": "\u96e8\u6a21\u62df",
+      "id_type": "NODETREE",
+      "files": [
+        "AssetsFiles/\u96e8\u6a21\u62df.blend"
+      ],
+      "bl_versions": {
+        "min": "5.2"
+      },
+      "meta": {
+        "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
+        "author": "\u51e0\u4f55\u8282\u70b9\u5495",
+        "description": "\u6a21\u62df\u4e0b\u96e8\u3001\u96e8\u6ef4\u78b0\u649e\u3001\u6c34\u73e0\u98de\u6e85",
+        "properties": [
+          {
+            "name": "type",
+            "type": "IDP_INT",
+            "value": 3
+          },
+          {
+            "name": "geometry_node_asset_traits_flag",
+            "type": "IDP_INT",
+            "value": 64
+          },
+          {
+            "name": "node_tool_idname",
+            "type": "IDP_STRING",
+            "value": "geometry._"
+          }
+        ]
+      }
     }
   ],
   "files": [
     {
-      "path": "\u6c34\u6ef4\u9644\u7740.blend",
-      "size_in_bytes": 385305,
-      "hash": "SHA256:bb631d63e8cc7e0afb690a49d307d344cd85656d63672edafe35b0391917781d",
+      "path": "AssetsFiles/3d\u706b\u7130.blend",
+      "size_in_bytes": 284925,
+      "hash": "SHA256:72a35b15e4cc6faea47f7b0b3a189d99c394a1f10ff29fe9a7f85641322461bc",
       "blender_version": "5.2.44",
-      "url": "%E6%B0%B4%E6%BB%B4%E9%99%84%E7%9D%80.blend"
+      "url": "AssetsFiles/3d%E7%81%AB%E7%84%B0.blend"
+    },
+    {
+      "path": "AssetsFiles/\u51bb\u7ed3\u6a21\u62df.blend",
+      "size_in_bytes": 242305,
+      "hash": "SHA256:5ef27ef738017c4a9ca7a01bcdd45b536d2e29b547789e8ec59570d1aee96f3a",
+      "blender_version": "5.2.44",
+      "url": "AssetsFiles/%E5%86%BB%E7%BB%93%E6%A8%A1%E6%8B%9F.blend"
+    },
+    {
+      "path": "AssetsFiles/\u6c34\u6ef4\u9644\u7740.blend",
+      "size_in_bytes": 375636,
+      "hash": "SHA256:413ea1182d1bb65b10ca2ff4955e86bd63d5291be27bfbb90889cb15a6e62394",
+      "blender_version": "5.2.44",
+      "url": "AssetsFiles/%E6%B0%B4%E6%BB%B4%E9%99%84%E7%9D%80.blend"
+    },
+    {
+      "path": "AssetsFiles/\u70df\u96fe\u6a21\u62df.blend",
+      "size_in_bytes": 153080,
+      "hash": "SHA256:7e08f40bc3c19cf6b79f15d170830ba775e02eb42e21a1ecaaba3e86499b9d67",
+      "blender_version": "5.2.44",
+      "url": "AssetsFiles/%E7%83%9F%E9%9B%BE%E6%A8%A1%E6%8B%9F.blend"
+    },
+    {
+      "path": "AssetsFiles/\u79ef\u96ea\u751f\u6210.blend",
+      "size_in_bytes": 163898,
+      "hash": "SHA256:32059b0b19bcdb6b36e328b73c9262ff22f088365c3a408efc5f060a3087666a",
+      "blender_version": "5.2.44",
+      "url": "AssetsFiles/%E7%A7%AF%E9%9B%AA%E7%94%9F%E6%88%90.blend"
+    },
+    {
+      "path": "AssetsFiles/\u7c92\u5b50\u7f15\u6761.blend",
+      "size_in_bytes": 143471,
+      "hash": "SHA256:dcdce3ee3defef8161ec646bcf90f587538116e48db1b6ce455c7b8ec1af7660",
+      "blender_version": "5.2.44",
+      "url": "AssetsFiles/%E7%B2%92%E5%AD%90%E7%BC%95%E6%9D%A1.blend"
+    },
+    {
+      "path": "AssetsFiles/\u95ea\u7535\u9644\u7740.blend",
+      "size_in_bytes": 255484,
+      "hash": "SHA256:6730568bc968f7b0ab379bae50e2e4f9be35a56be649cf49512796c950708411",
+      "blender_version": "5.2.44",
+      "url": "AssetsFiles/%E9%97%AA%E7%94%B5%E9%99%84%E7%9D%80.blend"
+    },
+    {
+      "path": "AssetsFiles/\u96e8\u6a21\u62df.blend",
+      "size_in_bytes": 233216,
+      "hash": "SHA256:c54c70f530a322688ad1b588c4a4b400c313ae2614af3731a4f762ce2974d42f",
+      "blender_version": "5.2.44",
+      "url": "AssetsFiles/%E9%9B%A8%E6%A8%A1%E6%8B%9F.blend"
     }
   ]
 }

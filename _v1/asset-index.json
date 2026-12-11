@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "asset_size_bytes": 385305,
-  "asset_count": 1,
-  "file_count": 1,
+  "asset_size_bytes": 1852015,
+  "asset_count": 8,
+  "file_count": 8,
   "pages": [
     {
       "url": "_v1/assets-00000.json",
-      "hash": "SHA256:2cb0901938cffc6c3b5ffb510279adf3b7cf51017bbf6864c305d733b7577897"
+      "hash": "SHA256:826b2ff0300952c441c8ee95dd4de5fa6a080b82f389d097c3eb68548c39b09c"
     }
   ],
   "catalogs": [
@@ -16,6 +16,20 @@
         "d59f6856-4c12-4967-9b7f-03ce05e08489"
       ],
       "simple_name": "GN-guAssets"
+    },
+    {
+      "path": "GN-guAssets/\u6a21\u62df\u7c7b",
+      "uuids": [
+        "1828a8c0-1247-40fe-a8a9-ca65e0d42921"
+      ],
+      "simple_name": "GN-guAssets-\u6a21\u62df\u7c7b"
+    },
+    {
+      "path": "GN-guAssets/\u7279\u6548\u7c7b",
+      "uuids": [
+        "79bf9673-6d46-432f-9b94-5d93337c9e04"
+      ],
+      "simple_name": "GN-guAssets-\u7279\u6548\u7c7b"
     }
   ]
 }
