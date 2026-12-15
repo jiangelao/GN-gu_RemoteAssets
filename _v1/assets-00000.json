@@ -1,6 +1,6 @@
 {
-  "asset_count": 8,
-  "file_count": 8,
+  "asset_count": 7,
+  "file_count": 7,
   "assets": [
     {
       "name": "3D\u706b\u7130",
@@ -60,33 +60,6 @@
             "name": "node_tool_idname",
             "type": "IDP_STRING",
             "value": "geometry._"
-          }
-        ]
-      }
-    },
-    {
-      "name": "\u6c34\u6ef4\u6ed1\u843d\u6a21\u62df",
-      "id_type": "NODETREE",
-      "files": [
-        "AssetsFiles/\u6c34\u6ef4\u9644\u7740.blend"
-      ],
-      "bl_versions": {
-        "min": "5.2"
-      },
-      "meta": {
-        "catalog_id": "d59f6856-4c12-4967-9b7f-03ce05e08489",
-        "author": "\u51e0\u4f55\u8282\u70b9\u5495",
-        "description": "\u6a21\u62df\u6db2\u4f53\u5728\u7269\u4f53\u8868\u9762\u9644\u7740\u6d41\u52a8",
-        "properties": [
-          {
-            "name": "type",
-            "type": "IDP_INT",
-            "value": 3
-          },
-          {
-            "name": "geometry_node_asset_traits_flag",
-            "type": "IDP_INT",
-            "value": 64
           }
         ]
       }
@@ -261,13 +234,6 @@
       "hash": "SHA256:5ef27ef738017c4a9ca7a01bcdd45b536d2e29b547789e8ec59570d1aee96f3a",
       "blender_version": "5.2.44",
       "url": "AssetsFiles/%E5%86%BB%E7%BB%93%E6%A8%A1%E6%8B%9F.blend"
-    },
-    {
-      "path": "AssetsFiles/\u6c34\u6ef4\u9644\u7740.blend",
-      "size_in_bytes": 375636,
-      "hash": "SHA256:413ea1182d1bb65b10ca2ff4955e86bd63d5291be27bfbb90889cb15a6e62394",
-      "blender_version": "5.2.44",
-      "url": "AssetsFiles/%E6%B0%B4%E6%BB%B4%E9%99%84%E7%9D%80.blend"
     },
     {
       "path": "AssetsFiles/\u70df\u96fe\u6a21\u62df.blend",
