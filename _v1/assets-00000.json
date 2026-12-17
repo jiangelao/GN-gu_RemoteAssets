@@ -14,6 +14,9 @@
       "meta": {
         "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
         "author": "\u51e0\u4f55\u8282\u70b9\u5495",
+        "description": "3D\u98ce\u683c\u5316\u706b\u7130",
+        "license": "\u514d\u8d39\u5546\u7528 \u00b7 \u7981\u6b62\u8f6c\u552e\u4e0e\u518d\u5206\u53d1",
+        "copyright": "\u00a9 2026 \u51e0\u4f55\u8282\u70b9\u5495",
         "properties": [
           {
             "name": "type",
@@ -45,6 +48,8 @@
         "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
         "author": "\u51e0\u4f55\u8282\u70b9\u5495",
         "description": "\u51bb\u7ed3\u6a21\u62df",
+        "license": "\u514d\u8d39\u5546\u7528 \u00b7 \u7981\u6b62\u8f6c\u552e\u4e0e\u518d\u5206\u53d1",
+        "copyright": "\u00a9 2026 \u51e0\u4f55\u8282\u70b9\u5495",
         "properties": [
           {
             "name": "type",
@@ -75,8 +80,10 @@
       },
       "meta": {
         "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
-        "author": "\u96c6\u5408\u8282\u70b9\u5495",
+        "author": "\u51e0\u4f55\u8282\u70b9\u5495",
         "description": "\u70df\u96fe\u6a21\u62df\uff0c\u81ea\u5e26\u78b0\u649e\u4ea4\u4e92",
+        "license": "\u514d\u8d39\u5546\u7528 \u00b7 \u7981\u6b62\u8f6c\u552e\u4e0e\u518d\u5206\u53d1",
+        "copyright": "\u00a9 2026 \u51e0\u4f55\u8282\u70b9\u5495",
         "properties": [
           {
             "name": "type",
@@ -109,6 +116,8 @@
         "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
         "author": "\u51e0\u4f55\u8282\u70b9\u5495",
         "description": "\u6a21\u62df\u79ef\u96ea\u8986\u76d6\u7269\u4f53\u8868\u9762",
+        "license": "\u514d\u8d39\u5546\u7528 \u00b7 \u7981\u6b62\u8f6c\u552e\u4e0e\u518d\u5206\u53d1",
+        "copyright": "\u00a9 2026 \u51e0\u4f55\u8282\u70b9\u5495",
         "properties": [
           {
             "name": "type",
@@ -141,6 +150,8 @@
         "catalog_id": "79bf9673-6d46-432f-9b94-5d93337c9e04",
         "author": "\u51e0\u4f55\u8282\u70b9\u5495",
         "description": "\u4e00\u7f15\u4e1d\u5e26\u72b6\u7684\u7c92\u5b50\uff0c\u88c5\u9970\u7279\u6548",
+        "license": "\u514d\u8d39\u5546\u7528 \u00b7 \u7981\u6b62\u8f6c\u552e\u4e0e\u518d\u5206\u53d1",
+        "copyright": "\u00a9 2026 \u51e0\u4f55\u8282\u70b9\u5495",
         "properties": [
           {
             "name": "type",
@@ -168,6 +179,8 @@
         "catalog_id": "79bf9673-6d46-432f-9b94-5d93337c9e04",
         "author": "\u51e0\u4f55\u8282\u70b9\u5495",
         "description": "\u6e38\u79bb\u7535\u5f27\u3001\u7535\u706b\u82b1\u3001\u7535\u51fb\u6a21\u62df",
+        "license": "\u514d\u8d39\u5546\u7528 \u00b7 \u7981\u6b62\u8f6c\u552e\u4e0e\u518d\u5206\u53d1",
+        "copyright": "\u00a9 2026 \u51e0\u4f55\u8282\u70b9\u5495",
         "properties": [
           {
             "name": "type",
@@ -200,6 +213,8 @@
         "catalog_id": "1828a8c0-1247-40fe-a8a9-ca65e0d42921",
         "author": "\u51e0\u4f55\u8282\u70b9\u5495",
         "description": "\u6a21\u62df\u4e0b\u96e8\u3001\u96e8\u6ef4\u78b0\u649e\u3001\u6c34\u73e0\u98de\u6e85",
+        "license": "\u514d\u8d39\u5546\u7528 \u00b7 \u7981\u6b62\u8f6c\u552e\u4e0e\u518d\u5206\u53d1",
+        "copyright": "\u00a9 2026 \u51e0\u4f55\u8282\u70b9\u5495",
         "properties": [
           {
             "name": "type",
@@ -223,50 +238,50 @@
   "files": [
     {
       "path": "AssetsFiles/3d\u706b\u7130.blend",
-      "size_in_bytes": 284925,
-      "hash": "SHA256:72a35b15e4cc6faea47f7b0b3a189d99c394a1f10ff29fe9a7f85641322461bc",
+      "size_in_bytes": 285721,
+      "hash": "SHA256:a8b3a629c8aa56b042ef426f4749493f646864c9bd114aea4fc21f08b754b677",
       "blender_version": "5.2.44",
       "url": "AssetsFiles/3d%E7%81%AB%E7%84%B0.blend"
     },
     {
       "path": "AssetsFiles/\u51bb\u7ed3\u6a21\u62df.blend",
-      "size_in_bytes": 242305,
-      "hash": "SHA256:5ef27ef738017c4a9ca7a01bcdd45b536d2e29b547789e8ec59570d1aee96f3a",
+      "size_in_bytes": 244297,
+      "hash": "SHA256:c14793563df1abe8107cddfbc3b04a77695a808eb9e2661abf199603e9e3c93b",
       "blender_version": "5.2.44",
       "url": "AssetsFiles/%E5%86%BB%E7%BB%93%E6%A8%A1%E6%8B%9F.blend"
     },
     {
       "path": "AssetsFiles/\u70df\u96fe\u6a21\u62df.blend",
-      "size_in_bytes": 153080,
-      "hash": "SHA256:7e08f40bc3c19cf6b79f15d170830ba775e02eb42e21a1ecaaba3e86499b9d67",
+      "size_in_bytes": 152299,
+      "hash": "SHA256:1ca51b1d567ba85a84fea394f6c82f3919beef0fdf0b1c5780186232ee5f8db7",
       "blender_version": "5.2.44",
       "url": "AssetsFiles/%E7%83%9F%E9%9B%BE%E6%A8%A1%E6%8B%9F.blend"
     },
     {
       "path": "AssetsFiles/\u79ef\u96ea\u751f\u6210.blend",
-      "size_in_bytes": 163898,
-      "hash": "SHA256:32059b0b19bcdb6b36e328b73c9262ff22f088365c3a408efc5f060a3087666a",
+      "size_in_bytes": 164120,
+      "hash": "SHA256:326ef76f19cc325f069e8ce8884c7b6b0e82300038151c7d5324944f9ec77514",
       "blender_version": "5.2.44",
       "url": "AssetsFiles/%E7%A7%AF%E9%9B%AA%E7%94%9F%E6%88%90.blend"
     },
     {
       "path": "AssetsFiles/\u7c92\u5b50\u7f15\u6761.blend",
-      "size_in_bytes": 143471,
-      "hash": "SHA256:dcdce3ee3defef8161ec646bcf90f587538116e48db1b6ce455c7b8ec1af7660",
+      "size_in_bytes": 143383,
+      "hash": "SHA256:4f7f7d679964cbe34a73cc141bd75f7bf401e62896e503b04376cd2270e0cfdc",
       "blender_version": "5.2.44",
       "url": "AssetsFiles/%E7%B2%92%E5%AD%90%E7%BC%95%E6%9D%A1.blend"
     },
     {
       "path": "AssetsFiles/\u95ea\u7535\u9644\u7740.blend",
-      "size_in_bytes": 255484,
-      "hash": "SHA256:6730568bc968f7b0ab379bae50e2e4f9be35a56be649cf49512796c950708411",
+      "size_in_bytes": 256977,
+      "hash": "SHA256:27cd65b9c7a2219006a7404af926f64306d840f9d4b84e0cbf2c917921b0cc10",
       "blender_version": "5.2.44",
       "url": "AssetsFiles/%E9%97%AA%E7%94%B5%E9%99%84%E7%9D%80.blend"
     },
     {
       "path": "AssetsFiles/\u96e8\u6a21\u62df.blend",
-      "size_in_bytes": 233216,
-      "hash": "SHA256:c54c70f530a322688ad1b588c4a4b400c313ae2614af3731a4f762ce2974d42f",
+      "size_in_bytes": 233510,
+      "hash": "SHA256:c95f4d77f311a58043b11d480d14e38ae4ad189815d23ad349d8b8ff5357a98e",
       "blender_version": "5.2.44",
       "url": "AssetsFiles/%E9%9B%A8%E6%A8%A1%E6%8B%9F.blend"
     }
