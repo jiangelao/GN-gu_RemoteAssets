@@ -2,7 +2,7 @@
   "api_versions": {
     "v1": {
       "url": "_v1/asset-index.json",
-      "hash": "SHA256:517c9901054cc4c6ad48f87da114510f04dd54859a90334601cb3054dca084a0"
+      "hash": "SHA256:2191f2005c15409527a9cb6437897bb811c1cd7531f3cce0668492a0f5585b4c"
     }
   },
   "name": "GN-gu's remoteAssets",
