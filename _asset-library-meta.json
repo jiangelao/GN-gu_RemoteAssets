@@ -2,13 +2,13 @@
   "api_versions": {
     "v1": {
       "url": "_v1/asset-index.json",
-      "hash": "SHA256:17dce9f85381456c70e11753c32da64137474efcd25f492f446250cf27a7b6f3"
+      "hash": "SHA256:ff4806634f011c12bcffa3559fc7fbb88b169eea86027bfe76a8498ca5123e83"
     }
   },
-  "name": "GN-gu's remoteAssets",
+  "name": "几何节点咕的远程资产库",
   "contact": {
-    "name": "GN-gu",
-    "url": "https://example.org/",
+    "name": "几何节点咕",
+    "url": "https://space.bilibili.com/3546836702857435",
     "email": "2277870371@qq.com"
   }
 }

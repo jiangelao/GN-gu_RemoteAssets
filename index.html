@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>几何节点咕的远程资产库 · 7 个免费 Blender 几何节点资产</title>
+<meta name="description" content="7 个免费的 Blender 5.2 几何节点资产。粘贴一行地址，直接出现在资产浏览器里，更新自动同步。">
+<style>
+:root{--bg:#faf8f5;--card:#fff;--ink:#1f2328;--sub:#5b6470;--line:#e8e3da;--accent:#c2410c;--chip:#fdf0e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:48px 20px 64px}
+.tag{display:inline-block;background:var(--chip);color:var(--accent);font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:32px;line-height:1.3;margin:0 0 10px}
+.lead{color:var(--sub);margin:0 0 6px;font-size:17px}
+.warn{color:var(--accent);font-weight:600;margin:14px 0 0}
+h2{font-size:20px;margin:44px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:8px 0}
+code{font-family:ui-monospace,Consolas,monospace}
+.urlbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f6f2ec;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 4px}
+.urlbox code{font-size:14px;word-break:break-all;flex:1;min-width:240px}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink)}
+button:hover{border-color:#cfc7ba}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.asset{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.asset .cat{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:6px}
+.asset .name{font-weight:600}
+.asset p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.note{font-size:14px;color:var(--sub);margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin:6px 0}
+.faq p{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.faq strong{color:var(--ink);font-size:15px}
+.contact{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.contact .txt{flex:1;min-width:260px}
+.contact img{width:200px;height:200px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
+.btn{display:inline-block;margin:10px 8px 0 0;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:600}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--line);font-weight:500}
+footer{color:var(--sub);font-size:13px;margin-top:48px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag">Blender 5.2+ · 免费</div>
+  <h1>几何节点咕的远程资产库</h1>
+  <p class="lead">7 个免费 Blender 几何节点资产。粘贴一行地址，它们直接出现在你的资产浏览器里；作者更新了，你这边自动拿到，不用重新下载。</p>
+  <p class="warn">需要 Blender 5.2 或更新 —— 5.0 / 5.1 看不到这个库，不是安装错了。</p>
+  <p class="note">用的是 Blender 自带的「远程资产库」功能，不用装插件。</p>
+
+  <h2>30 秒装上</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>偏好设置 → 系统 → 勾选「允许在线访问」</li>
+      <li>偏好设置 → 文件路径 → 资产库 → 添加</li>
+      <li>名称随便写（例如「几何节点咕」），勾选「远程」，粘贴这一行：
+        <div class="urlbox">
+          <code id="liburl">https://jiangelao.github.io/GN-gu_RemoteAssets/</code>
+          <button id="copybtn" type="button">复制地址</button>
+        </div>
+      </li>
+      <li>点确定，打开资产浏览器，左上角选这个库 —— 七个资产都在，缩略图已配好。</li>
+    </ol>
+  </div>
+
+  <h2>里面有什么（7 个）</h2>
+  <div class="grid">
+    <div class="asset"><span class="cat">模拟类</span><span class="name">3D火焰</span><p>会自己烧、随风摆动的团团火焰，带环绕火舌和上升火星。</p></div>
+    <div class="asset"><span class="cat">模拟类</span><span class="name">冻结模拟</span><p>在物体表面圈一块地方结冰：冰壳、朝下的垂冰、冰面上的小冰刺。</p></div>
+    <div class="asset"><span class="cat">模拟类</span><span class="name">烟雾模拟</span><p>从表面冒出、往上翻卷的烟，可以撞击指定的物体。</p></div>
+    <div class="asset"><span class="cat">模拟类</span><span class="name">积雪生成</span><p>给已有模型自动铺雪，换一个物体同样自动适配。</p></div>
+    <div class="asset"><span class="cat">模拟类</span><span class="name">雨模拟</span><p>表面自动落雨，打到指定物体溅起水花。</p></div>
+    <div class="asset"><span class="cat">特效类</span><span class="name">粒子缕条</span><p>沿着你画的曲线流动的发亮粒子带。</p></div>
+    <div class="asset"><span class="cat">特效类</span><span class="name">闪电附着</span><p>电弧沿表面爬行、劈向附近物体并溅出电火花。</p></div>
+  </div>
+  <p class="note">每个资产都带一份在线文档：选中资产，在面板里打开「在线文档」，里面有参数说明和调整方向。</p>
+
+  <h2>版本与许可</h2>
+  <div class="two">
+    <div class="card">
+      <ul class="plain">
+        <li>需要 <strong>Blender 5.2 及以上</strong></li>
+        <li><strong>免费商用</strong> · 禁止转售与再分发</li>
+        <li>素材全部自制</li>
+        <li>作者：几何节点咕</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="plain">
+        <li>2026-12-24 库页上线，在线文档七个配齐</li>
+        <li>2026-12-17 七个资产全部配上缩略图</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>出问题先看这里</h2>
+  <div class="card faq">
+    <strong>资产浏览器里找不到这个库？</strong>
+    <p>确认 Blender 是 5.2+、第 3 步勾了「远程」、第 1 步允许了在线访问。</p>
+    <strong>拖上去没有效果 / 想看参数怎么调？</strong>
+    <p>选上资产，打开它的「在线文档」。</p>
+    <strong>没看到新加的资产？</strong>
+    <p>在资产浏览器菜单里刷新远程库（平时每天自动同步一次）。</p>
+    <strong>不想要了？</strong>
+    <p>偏好设置 → 文件路径 → 资产库，选中这个库移除即可。</p>
+  </div>
+
+  <h2>想进一步 / 找到我</h2>
+  <div class="card contact">
+    <div class="txt">
+      <p style="margin:0"><strong>付费成品资产：Droplet Runoff 水滴附着</strong><br>3 个可直接渲染的场景 + 中英说明，39 元。</p>
+      <a class="btn" href="https://mbd.pub/o/jiangelao/work" target="_blank" rel="noopener">去面包多看看</a>
+      <a class="btn ghost" href="https://space.bilibili.com/3546836702857435" target="_blank" rel="noopener">B站主页</a>
+      <a class="btn ghost" href="https://afdian.com/a/lvxingxiao" target="_blank" rel="noopener">爱发电</a>
+      <p class="note">有使用问题，或者想做某个效果：扫码加微信，备注「资产」。</p>
+    </div>
+    <img src="wechat-qr.png" alt="微信二维码" width="200" height="200">
+  </div>
+
+  <footer>© 2026 几何节点咕 · 本页即库地址：https://jiangelao.github.io/GN-gu_RemoteAssets/</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copybtn'),url=document.getElementById('liburl').textContent;
+  btn.addEventListener('click',function(){
+    function done(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制地址'},1500)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,fallback)}else{fallback()}
+    function fallback(){var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+  });
+})();
+</script>
+</body>
+</html>
