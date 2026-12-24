@@ -61,6 +61,7 @@
 
 - **我的小店** → 面包多：<https://mbd.pub/o/jiangelao/work>
 - **支持我** → 爱发电：<https://afdian.com/a/lvxingxiao>
+- **B站** → 主页：<https://space.bilibili.com/3546836702857435>
 - **有事找我** → 扫码加微信（备注「资产」）
 
 <img src="wechat-qr.png" alt="微信二维码" width="200">
