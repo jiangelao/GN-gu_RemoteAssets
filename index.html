@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>几何节点咕的远程资产库 · 7 个免费 Blender 几何节点资产</title>
-<meta name="description" content="7 个免费的 Blender 5.2 几何节点资产。粘贴一行地址，直接出现在资产浏览器里，更新自动同步。">
+<title>几何节点咕的远程资产库 · 免费 Blender 几何节点资产</title>
+<meta name="description" content="免费的 Blender 5.2 几何节点资产。粘贴一行地址，直接出现在资产浏览器里，更新自动同步。">
 <style>
 :root{--bg:#faf8f5;--card:#fff;--ink:#1f2328;--sub:#5b6470;--line:#e8e3da;--accent:#c2410c;--chip:#fdf0e6}
 *{box-sizing:border-box}
@@ -14,6 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system
 h1{font-size:32px;line-height:1.3;margin:0 0 10px}
 .lead{color:var(--sub);margin:0 0 6px;font-size:17px}
 .warn{color:var(--accent);font-weight:600;margin:14px 0 0}
+.count{font-size:14px;color:var(--sub);margin:10px 0 0}
 h2{font-size:20px;margin:44px 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
 ol.steps{margin:0;padding-left:22px}
@@ -28,6 +29,8 @@ button:hover{border-color:#cfc7ba}
 .asset .cat{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:6px}
 .asset .name{font-weight:600}
 .asset p{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.asset .doc{display:inline-block;margin-top:8px;font-size:13px;color:var(--accent);text-decoration:none}
+.asset .doc:hover{text-decoration:underline}
 .note{font-size:14px;color:var(--sub);margin-top:12px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 ul.plain{margin:0;padding-left:18px}
@@ -37,8 +40,6 @@ ul.plain li{margin:6px 0}
 .contact{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
 .contact .txt{flex:1;min-width:260px}
 .contact img{width:200px;height:200px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
-.btn{display:inline-block;margin:10px 8px 0 0;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:600}
-.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--line);font-weight:500}
 .contact a{color:var(--accent);text-decoration:none;border-bottom:1px solid #f3c9b3;word-break:break-all}
 footer{color:var(--sub);font-size:13px;margin-top:48px}
 </style>
@@ -47,9 +48,10 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
 <div class="wrap">
   <div class="tag">Blender 5.2+ · 免费</div>
   <h1>几何节点咕的远程资产库</h1>
-  <p class="lead">7 个免费 Blender 几何节点资产。粘贴一行地址，它们直接出现在你的资产浏览器里；作者更新了，你这边自动拿到，不用重新下载。</p>
+  <p class="lead">免费的 Blender 几何节点资产。粘贴一行地址，它们直接出现在你的资产浏览器里；作者更新了，你这边自动拿到，不用重新下载。</p>
   <p class="warn">需要 Blender 5.2 或更新 —— 5.0 / 5.1 看不到这个库，不是安装错了。</p>
   <p class="note">用的是 Blender 自带的「远程资产库」功能，不用装插件。</p>
+  <p class="count">当前数量：<strong id="asset-count">以资产浏览器里实际看到的为准</strong></p>
 
   <h2>30 秒装上</h2>
   <div class="card">
@@ -62,21 +64,21 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
           <button id="copybtn" type="button">复制地址</button>
         </div>
       </li>
-      <li>点确定，打开资产浏览器，左上角选这个库 —— 七个资产都在，缩略图已配好。</li>
+      <li>点确定，打开资产浏览器，左上角选这个库 —— 资产都在，缩略图已配好。</li>
     </ol>
   </div>
 
-  <h2>里面有什么（7 个）</h2>
+  <h2>里面有什么</h2>
   <div class="grid">
-    <div class="asset"><span class="cat">模拟类</span><span class="name">3D火焰</span><p>会自己烧、随风摆动的团团火焰，带环绕火舌和上升火星。</p></div>
-    <div class="asset"><span class="cat">模拟类</span><span class="name">冻结模拟</span><p>在物体表面圈一块地方结冰：冰壳、朝下的垂冰、冰面上的小冰刺。</p></div>
-    <div class="asset"><span class="cat">模拟类</span><span class="name">烟雾模拟</span><p>从表面冒出、往上翻卷的烟，可以撞击指定的物体。</p></div>
-    <div class="asset"><span class="cat">模拟类</span><span class="name">积雪生成</span><p>给已有模型自动铺雪，换一个物体同样自动适配。</p></div>
-    <div class="asset"><span class="cat">模拟类</span><span class="name">雨模拟</span><p>表面自动落雨，打到指定物体溅起水花。</p></div>
-    <div class="asset"><span class="cat">特效类</span><span class="name">粒子缕条</span><p>沿着你画的曲线流动的发亮粒子带。</p></div>
-    <div class="asset"><span class="cat">特效类</span><span class="name">闪电附着</span><p>电弧沿表面爬行、劈向附近物体并溅出电火花。</p></div>
+    <div class="asset"><span class="cat">模拟类</span><span class="name">3D火焰</span><p>会自己烧、随风摆动的团团火焰，带环绕火舌和上升火星。</p><a class="doc" href="https://jcnuryro873h.feishu.cn/docx/RXvjdwwdTozwK3xLCY5cqdJEnEh" target="_blank" rel="noopener">在线文档 →</a></div>
+    <div class="asset"><span class="cat">模拟类</span><span class="name">冻结模拟</span><p>在物体表面圈一块地方结冰：冰壳、朝下的垂冰、冰面上的小冰刺。</p><a class="doc" href="https://jcnuryro873h.feishu.cn/docx/HZHhdR5z2oecagxeu8WcTJcanyd" target="_blank" rel="noopener">在线文档 →</a></div>
+    <div class="asset"><span class="cat">模拟类</span><span class="name">烟雾模拟</span><p>从表面冒出、往上翻卷的烟，可以撞击指定的物体。</p><a class="doc" href="https://jcnuryro873h.feishu.cn/docx/LqRad9uhNoj353xsqvpcBO4KnBd" target="_blank" rel="noopener">在线文档 →</a></div>
+    <div class="asset"><span class="cat">模拟类</span><span class="name">积雪生成</span><p>给已有模型自动铺雪，换一个物体同样自动适配。</p><a class="doc" href="https://jcnuryro873h.feishu.cn/docx/CM7bdZKwlocV1pxM4YYcbfHMnRb" target="_blank" rel="noopener">在线文档 →</a></div>
+    <div class="asset"><span class="cat">模拟类</span><span class="name">雨模拟</span><p>表面自动落雨，打到指定物体溅起水花。</p><a class="doc" href="https://jcnuryro873h.feishu.cn/docx/PNd6d0FAfofhAsxuEh3cuE0HnFe" target="_blank" rel="noopener">在线文档 →</a></div>
+    <div class="asset"><span class="cat">特效类</span><span class="name">粒子缕条</span><p>沿着你画的曲线流动的发亮粒子带。</p><a class="doc" href="https://jcnuryro873h.feishu.cn/docx/W1KDdCbj0ocgmCxZhXicSRqXnhb" target="_blank" rel="noopener">在线文档 →</a></div>
+    <div class="asset"><span class="cat">特效类</span><span class="name">闪电附着</span><p>电弧沿表面爬行、劈向附近物体并溅出电火花。</p><a class="doc" href="https://jcnuryro873h.feishu.cn/docx/LUxWdTShYoxYQkxDSrPcqNvHnuc" target="_blank" rel="noopener">在线文档 →</a></div>
   </div>
-  <p class="note">每个资产都带一份在线文档：选中资产，在面板里打开「在线文档」，里面有参数说明和调整方向。</p>
+  <p class="note">每个资产的在线文档里有参数说明和调整方向：可以直接点上面的「在线文档」，也可以在 Blender 里选中资产，从面板打开「在线文档」。</p>
 
   <h2>版本与许可</h2>
   <div class="two">
@@ -90,8 +92,8 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
     </div>
     <div class="card">
       <ul class="plain">
-        <li>2026-12-24 库页上线，在线文档七个配齐</li>
-        <li>2026-12-17 七个资产全部配上缩略图</li>
+        <li>2026-12-24 库页上线，在线文档全部配齐、可直接从列表打开</li>
+        <li>2026-12-17 资产缩略图全部配齐</li>
       </ul>
     </div>
   </div>
@@ -122,6 +124,13 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
   <footer>© 2026 几何节点咕 · 本页即库地址：https://jiangelao.github.io/GN-gu_RemoteAssets/</footer>
 </div>
 <script>
+(function(){
+  var el=document.getElementById('asset-count');
+  if(!el||!window.fetch){return}
+  fetch('_v1/asset-index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.asset_count){el.textContent=d.asset_count+' 个'}
+  }).catch(function(){});
+})();
 (function(){
   var btn=document.getElementById('copybtn'),url=document.getElementById('liburl').textContent;
   btn.addEventListener('click',function(){
