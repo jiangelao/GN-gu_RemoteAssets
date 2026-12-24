@@ -57,11 +57,10 @@
 
 ---
 
-## 想进一步 / 找到我
+## 找到我
 
-- **付费成品资产：Droplet Runoff 水滴附着** —— 3 个可直接渲染的场景 + 中英说明，39 元
-  → 面包多：<https://mbd.pub/o/jiangelao/work>
-- 主页：B站 <https://space.bilibili.com/3546836702857435> ｜ 爱发电 <https://afdian.com/a/lvxingxiao>
-- 有使用问题，或者想做某个效果：加我微信（扫码备注「资产」）
+- **我的小店** → 面包多：<https://mbd.pub/o/jiangelao/work>
+- **支持我** → 爱发电：<https://afdian.com/a/lvxingxiao>
+- **有事找我** → 扫码加微信（备注「资产」）
 
 <img src="wechat-qr.png" alt="微信二维码" width="200">
