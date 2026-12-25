@@ -451,7 +451,7 @@ def main():
 
     if opts["write"]:
         outp = repo / opts["out"]
-        outp.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        outp.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         if not opts["quiet"]:
             print(f"[ok] wrote {outp.name} ({outp.stat().st_size} B)")
     else:
