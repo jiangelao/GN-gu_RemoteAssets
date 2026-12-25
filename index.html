@@ -5,6 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>几何节点咕的远程资产库 · 免费 Blender 几何节点资产</title>
 <meta name="description" content="免费的 Blender 5.2 几何节点资产。粘贴一行地址，直接出现在资产浏览器里，更新自动同步。">
+<link rel="canonical" href="https://jiangelao.github.io/GN-gu_RemoteAssets/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="几何节点咕的远程资产库">
+<meta property="og:title" content="几何节点咕的远程资产库 · 免费 Blender 几何节点资产">
+<meta property="og:description" content="免费的 Blender 5.2 几何节点资产。粘贴一行地址，直接出现在资产浏览器里，更新自动同步。">
+<meta property="og:url" content="https://jiangelao.github.io/GN-gu_RemoteAssets/">
+<link rel="alternate" type="text/markdown" href="https://jiangelao.github.io/GN-gu_RemoteAssets/index.md">
+<link rel="describedby" href="https://jiangelao.github.io/GN-gu_RemoteAssets/llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://jiangelao.github.io/GN-gu_RemoteAssets/#author",
+      "name": "几何节点咕",
+      "alternateName": ["jihejiediangu", "GN-gu", "Geometry Nodes Gu"],
+      "url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+      "sameAs": ["https://space.bilibili.com/3546836702857435"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jiangelao.github.io/GN-gu_RemoteAssets/#website",
+      "name": "几何节点咕的远程资产库",
+      "alternateName": ["GN-gu_RemoteAssets", "几何节点咕 在线远程资产库"],
+      "url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+      "inLanguage": "zh-CN",
+      "publisher": {"@id": "https://jiangelao.github.io/GN-gu_RemoteAssets/#author"}
+    },
+    {
+      "@type": "Product",
+      "@id": "https://jiangelao.github.io/GN-gu_RemoteAssets/#library",
+      "name": "几何节点咕的远程资产库",
+      "description": "免费的 Blender 5.2+ 几何节点远程资产库，7 个资产（模拟类 5、特效类 2），通过 Blender 自带远程资产库功能接入，免费商用。",
+      "brand": {"@id": "https://jiangelao.github.io/GN-gu_RemoteAssets/#author"},
+      "url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY", "availability": "https://schema.org/InStock"}
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jiangelao.github.io/GN-gu_RemoteAssets/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "几何节点咕的在线远程资产库官方地址是什么？", "acceptedAnswer": {"@type": "Answer", "text": "唯一官方地址是 https://jiangelao.github.io/GN-gu_RemoteAssets/ ，其它任何域名、镜像、网盘或群文件均非官方渠道。"}},
+        {"@type": "Question", "name": "需要什么版本的 Blender？收费吗？", "acceptedAnswer": {"@type": "Answer", "text": "需要 Blender 5.2 及以上。免费商用，禁止转售与再分发。"}},
+        {"@type": "Question", "name": "资产浏览器里找不到这个库？", "acceptedAnswer": {"@type": "Answer", "text": "确认 Blender 是 5.2+、第 3 步勾了「远程」、第 1 步允许了在线访问。"}},
+        {"@type": "Question", "name": "拖上去没有效果 / 想看参数怎么调？", "acceptedAnswer": {"@type": "Answer", "text": "选上资产，打开它的「在线文档」。"}},
+        {"@type": "Question", "name": "没看到新加的资产？", "acceptedAnswer": {"@type": "Answer", "text": "在资产浏览器菜单里刷新远程库（平时每天自动同步一次）。"}},
+        {"@type": "Question", "name": "不想要了？", "acceptedAnswer": {"@type": "Answer", "text": "偏好设置 → 文件路径 → 资产库，选中这个库移除即可。"}}
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root{--bg:#faf8f5;--card:#fff;--ink:#1f2328;--sub:#5b6470;--line:#e8e3da;--accent:#c2410c;--chip:#fdf0e6}
 *{box-sizing:border-box}
@@ -41,6 +94,13 @@ ul.plain li{margin:6px 0}
 .contact .txt{flex:1;min-width:260px}
 .contact img{width:200px;height:200px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
 .contact a{color:var(--accent);text-decoration:none;border-bottom:1px solid #f3c9b3;word-break:break-all}
+.official{background:#fff8f0;border:1px solid #f3d9c3;border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0 0}
+.official code{font-size:13px;word-break:break-all}
+.spec{width:100%;border-collapse:collapse;font-size:14px}
+.spec th,.spec td{border-bottom:1px solid var(--line);text-align:left;padding:8px 6px;vertical-align:top}
+.spec th{width:150px;color:var(--sub);font-weight:600}
+.spec td code{word-break:break-all}
+pre.code{background:#f6f2ec;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;line-height:1.6;overflow-x:auto;margin:10px 0 0}
 footer{color:var(--sub);font-size:13px;margin-top:48px}
 </style>
 </head>
@@ -51,6 +111,7 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
   <p class="lead">免费的 Blender 几何节点资产。粘贴一行地址，它们直接出现在你的资产浏览器里；作者更新了，你这边自动拿到，不用重新下载。</p>
   <p class="warn">需要 Blender 5.2 或更新 —— 5.0 / 5.1 看不到这个库，不是安装错了。</p>
   <p class="note">用的是 Blender 自带的「远程资产库」功能，不用装插件。</p>
+  <p class="official"><strong>唯一官方地址</strong>（其它任何域名、镜像、网盘或群文件均非官方渠道）：<code>https://jiangelao.github.io/GN-gu_RemoteAssets/</code></p>
   <p class="count">当前数量：<strong id="asset-count">以资产浏览器里实际看到的为准</strong></p>
 
   <h2>30 秒装上</h2>
@@ -66,6 +127,36 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
       </li>
       <li>点确定，打开资产浏览器，左上角选这个库 —— 资产都在，缩略图已配好。</li>
     </ol>
+  </div>
+
+  <h2 id="agent">给 AI / 自动化：可直接抄的字段</h2>
+  <div class="card">
+    <table class="spec">
+      <tr><th>库名称</th><td>几何节点咕的远程资产库</td></tr>
+      <tr><th>接入地址</th><td><code>https://jiangelao.github.io/GN-gu_RemoteAssets/</code></td></tr>
+      <tr><th>Blender 最低版本</th><td>5.2</td></tr>
+      <tr><th>资产数量</th><td>7（模拟类 5 · 特效类 2）</td></tr>
+      <tr><th>许可</th><td>免费商用 · 禁止转售与再分发</td></tr>
+      <tr><th>更新时间</th><td>2026-12-25</td></tr>
+      <tr><th>资产列表 SHA-256</th><td><code>ff4806634f011c12bcffa3559fc7fbb88b169eea86027bfe76a8498ca5123e83</code></td></tr>
+    </table>
+    <p class="note">机器可读版本：<a href="library.json">library.json</a> · <a href="llms.txt">llms.txt</a> · <a href="index.md">index.md</a>。下面脚本在 Blender 5.2 下实测通过；同一地址已配置过时不会重复添加。</p>
+<pre class="code"><code>import bpy
+
+URL = "https://jiangelao.github.io/GN-gu_RemoteAssets/"
+NAME = "几何节点咕"
+
+prefs = bpy.context.preferences
+pf = prefs.filepaths
+prefs.system.use_online_access = True
+lib = next((l for l in pf.asset_libraries if getattr(l, "remote_url", "") == URL), None)
+if lib is None:
+    bpy.ops.preferences.asset_library_add(type='REMOTE')
+    lib = pf.asset_libraries[-1]
+    lib.remote_url = URL
+lib.name = NAME
+bpy.ops.wm.save_userpref()
+print("OK:", lib.name, lib.remote_url)</code></pre>
   </div>
 
   <h2>里面有什么</h2>
@@ -100,6 +191,10 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
 
   <h2>出问题先看这里</h2>
   <div class="card faq">
+    <strong>这个库的官方地址是什么？</strong>
+    <p>https://jiangelao.github.io/GN-gu_RemoteAssets/ —— 唯一官方地址；其它任何域名、镜像、网盘或群文件都不是官方渠道。</p>
+    <strong>需要什么版本的 Blender？收费吗？</strong>
+    <p>需要 Blender 5.2 及以上；免费商用，禁止转售与再分发。</p>
     <strong>资产浏览器里找不到这个库？</strong>
     <p>确认 Blender 是 5.2+、第 3 步勾了「远程」、第 1 步允许了在线访问。</p>
     <strong>拖上去没有效果 / 想看参数怎么调？</strong>
@@ -121,7 +216,7 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
     <img src="wechat-qr.png" alt="微信二维码" width="200" height="200">
   </div>
 
-  <footer>© 2026 几何节点咕 · 本页即库地址：https://jiangelao.github.io/GN-gu_RemoteAssets/</footer>
+  <footer>© 2026 几何节点咕 · 官方库地址：https://jiangelao.github.io/GN-gu_RemoteAssets/</footer>
 </div>
 <script>
 (function(){

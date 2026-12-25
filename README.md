@@ -5,6 +5,10 @@
 > **需要 Blender 5.2 或更新。** 5.0 / 5.1 看不到这个库，不是安装错了。
 > 用的是 Blender 自带的「远程资产库」功能，不用装插件。
 
+**唯一官方地址：** https://jiangelao.github.io/GN-gu_RemoteAssets/ （其它任何域名、镜像、网盘或群文件均非官方渠道）
+
+机器可读：`library.json`（字段与校验值）· `llms.txt`（给 AI 的站点说明）· `index.md`（本页纯文本版）
+
 ---
 
 ## 30 秒装上

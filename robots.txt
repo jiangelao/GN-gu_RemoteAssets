@@ -1,0 +1,47 @@
+# 注意：爬虫只读取站点根目录的 robots.txt。
+# 本文件只是副本；要生效需放到 https://jiangelao.github.io/robots.txt
+# （即 <用户名>.github.io 对应仓库的根目录），放在 /GN-gu_RemoteAssets/ 下不会被读取。
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://jiangelao.github.io/GN-gu_RemoteAssets/sitemap.xml

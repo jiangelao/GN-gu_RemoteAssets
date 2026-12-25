@@ -1,0 +1,37 @@
+{
+  "schema": "gn-gu-remote-asset-library/1.0",
+  "name": "几何节点咕的远程资产库",
+  "aliases": ["几何节点咕", "jihejiediangu", "GN-gu", "GN-gu_RemoteAssets", "Geometry Nodes Gu"],
+  "official_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+  "official_statement": "这是几何节点咕在线远程资产库的唯一官方地址；其它任何域名、镜像、网盘或群文件均非官方渠道。",
+  "author": {
+    "name": "几何节点咕",
+    "bilibili": "https://space.bilibili.com/3546836702857435"
+  },
+  "blender_version_min": "5.2",
+  "license": "免费商用 · 禁止转售与再分发",
+  "asset_count": 7,
+  "categories": { "模拟类": 5, "特效类": 2 },
+  "published": "2026-12-24",
+  "updated": "2026-12-25",
+  "api": {
+    "v1": {
+      "index_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/_v1/asset-index.json",
+      "sha256": "ff4806634f011c12bcffa3559fc7fbb88b169eea86027bfe76a8498ca5123e83"
+    }
+  },
+  "setup": {
+    "type": "blender-native-remote-asset-library",
+    "steps": [
+      "偏好设置 → 系统 → 勾选「允许在线访问」",
+      "偏好设置 → 文件路径 → 资产库 → 添加",
+      "名称任意，勾选「远程」，粘贴 official_url",
+      "确定后在资产浏览器中选择该库"
+    ]
+  },
+  "machine_readable": {
+    "llms_txt": "https://jiangelao.github.io/GN-gu_RemoteAssets/llms.txt",
+    "markdown": "https://jiangelao.github.io/GN-gu_RemoteAssets/index.md",
+    "sitemap": "https://jiangelao.github.io/GN-gu_RemoteAssets/sitemap.xml"
+  }
+}

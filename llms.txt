@@ -1,0 +1,21 @@
+# 几何节点咕的远程资产库
+
+> 几何节点咕（B站 Geometry Nodes 教程作者）发布的免费 Blender 5.2+ 远程资产库，7 个几何节点资产（模拟类 5、特效类 2）。唯一官方地址：https://jiangelao.github.io/GN-gu_RemoteAssets/ 。其它任何域名、镜像、网盘或群文件均非官方渠道。
+
+接入方式：Blender 偏好设置 → 系统 → 勾选「允许在线访问」；偏好设置 → 文件路径 → 资产库 → 添加 → 勾选「远程」→ 粘贴官方地址。库名称可任意填写。无需安装插件。
+
+## 接入与字段
+
+- [库主页与接入步骤](https://jiangelao.github.io/GN-gu_RemoteAssets/): 30 秒接入步骤、7 个资产清单、常见问题、Blender 5.2 实测配置脚本
+- [库清单 library.json](https://jiangelao.github.io/GN-gu_RemoteAssets/library.json): 机器可读字段（名称、官方地址、别名、最低版本、许可、资产数、资产列表 SHA-256）
+- [纯文本版 index.md](https://jiangelao.github.io/GN-gu_RemoteAssets/index.md): 库主页的 Markdown 镜像
+
+## 校验与结构
+
+- [资产索引 asset-index.json](https://jiangelao.github.io/GN-gu_RemoteAssets/_v1/asset-index.json): 资产列表（v1），SHA-256 见库清单或主页
+- [库元数据 _asset-library-meta.json](https://jiangelao.github.io/GN-gu_RemoteAssets/_asset-library-meta.json): Blender 远程资产库自身读取的元数据
+
+## Optional
+
+- [sitemap.xml](https://jiangelao.github.io/GN-gu_RemoteAssets/sitemap.xml)
+- [README](https://jiangelao.github.io/GN-gu_RemoteAssets/README.md): 仓库说明
