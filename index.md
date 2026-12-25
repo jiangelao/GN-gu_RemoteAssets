@@ -29,6 +29,8 @@ https://jiangelao.github.io/GN-gu_RemoteAssets/
 
 机器可读版本：`library.json` · `llms.txt` · 本文件 `index.md`。以下脚本在 Blender 5.2 下实测通过；同一地址已配置过时不会重复添加。
 
+AI / 自动化调用（可选，不影响上面这套 Blender 原生接入）：`agent.md`（资料与实测事实）· `agent-cards.json`（每个资产从 `.blend` 自动导出的参数/示例接线卡）· `gn_remote.py`（单文件可选助手）。
+
 ```python
 import bpy
 

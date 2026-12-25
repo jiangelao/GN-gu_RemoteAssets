@@ -4,6 +4,8 @@
 
 接入方式：Blender 偏好设置 → 系统 → 勾选「允许在线访问」；偏好设置 → 文件路径 → 资产库 → 添加 → 勾选「远程」→ 粘贴官方地址。库名称可任意填写。无需安装插件。
 
+AI / 自动化调用是可选的一层，见下方「Agent / 自动化调用」；不影响上面这套 Blender 原生接入。
+
 ## 接入与字段
 
 - [库主页与接入步骤](https://jiangelao.github.io/GN-gu_RemoteAssets/): 30 秒接入步骤、7 个资产清单、常见问题、Blender 5.2 实测配置脚本
@@ -14,6 +16,12 @@
 
 - [资产索引 asset-index.json](https://jiangelao.github.io/GN-gu_RemoteAssets/_v1/asset-index.json): 资产列表（v1），SHA-256 见库清单或主页
 - [库元数据 _asset-library-meta.json](https://jiangelao.github.io/GN-gu_RemoteAssets/_asset-library-meta.json): Blender 远程资产库自身读取的元数据
+
+## Agent / 自动化调用（可选）
+
+- [Agent 接入资料 agent.md](https://jiangelao.github.io/GN-gu_RemoteAssets/agent.md): 机器可读文件说明、字段含义与 Blender 5.2 实测行为事实（资料，不是步骤要求）
+- [资产使用卡 agent-cards.json](https://jiangelao.github.io/GN-gu_RemoteAssets/agent-cards.json): 每个资产从 .blend 自动导出的参数表（key/标签/面板/类型/默认值/示例值/说明）、示例宿主与材质/对象接线、场景与模拟特征、文档链接
+- [可选单文件助手 gn_remote.py](https://jiangelao.github.io/GN-gu_RemoteAssets/gn_remote.py): 下载校验 / apply_asset / make_demo，可在 Blender 内外直接用；也可以不用它，直接读卡片与 .blend
 
 ## Optional
 

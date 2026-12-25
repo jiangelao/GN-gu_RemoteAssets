@@ -79,9 +79,27 @@ def main():
     if not pages:
         die("asset-index.json 里没有 pages")
     assets_path = repo / pages[0]["url"]
-    assets = json.loads(assets_path.read_text("utf-8")).get("assets", [])
+    asset_page = json.loads(assets_path.read_text("utf-8"))
+    assets = asset_page.get("assets", [])
     if not assets:
         die(f"{pages[0]['url']} 里没有 assets")
+
+    # 校验 agent-cards.json 与当前资产列表一致（不一致说明资产增删/改名/更新后没重导卡片）
+    cards_path = repo / "agent-cards.json"
+    if not cards_path.exists():
+        die("缺少 agent-cards.json —— 先跑 build_agent_cards.py（publish.bat 会自动跑）")
+    cards = json.loads(cards_path.read_text("utf-8"))
+    if not str(cards.get("schema", "")).startswith("gn-gu-remote-asset-cards/"):
+        die("agent-cards.json 的 schema 不对 —— 先重跑 build_agent_cards.py")
+    cnames = [c.get("name") for c in (cards.get("assets") or [])]
+    anames = [a.get("name") for a in assets]
+    if cnames != anames:
+        die("agent-cards.json 与资产列表的资产名/顺序不一致（资产有增删/改名）—— 先重跑 build_agent_cards.py")
+    file_hash = {f["path"]: (f.get("hash", "").split(":")[-1].lower()) for f in (asset_page.get("files") or [])}
+    for a, c in zip(assets, cards["assets"]):
+        for rel in a.get("files", []):
+            if c.get("asset_file") != rel or c.get("sha256") != file_hash.get(rel):
+                die(f"{a.get('name')} 的 agent-cards.json 数据已过期（.blend 哈希与资产列表不一致）—— 先重跑 build_agent_cards.py")
 
     # 资产清单里 catalog_id → 分类名（跳过根目录 catalog）
     uuid_name, order = {}, []
@@ -155,6 +173,15 @@ def main():
         v1 = lib.setdefault("api", {}).setdefault("v1", {})
         v1["index_url"] = lib.get("official_url", "").rstrip("/") + "/_v1/asset-index.json"
         v1["sha256"] = sha
+        base = lib.get("official_url", "https://jiangelao.github.io/GN-gu_RemoteAssets/").rstrip("/") + "/"
+        lib["agent"] = {
+            "guide": base + "agent.md",
+            "cards": base + "agent-cards.json",
+            "cards_schema": cards.get("schema"),
+            "cards_generated": cards.get("generated"),
+            "helper": base + "gn_remote.py",
+            "note": "机器可读事实卡由每个 .blend 自动导出（build_agent_cards.py）；gn_remote.py 是可选的单文件助手；Blender 原生远程库流程不变。",
+        }
         save("library.json", t0, json.dumps(lib, ensure_ascii=False, indent=2) + "\n")
 
     # ---- sitemap.xml ----

@@ -1,2 +1,4 @@
 generateList.bat
 gitPush.bat
+__pycache__/
+*.pyc

@@ -2,21 +2,27 @@
 setlocal
 cd /d "%~dp0"
 
-if not "%1"=="--no-list" (
-  echo [1/2] regenerating asset listing with Blender...
-  where blender >nul 2>nul
-  if errorlevel 1 (
-    echo [warn] blender not found in PATH - skipping listing generation, syncing with existing _v1 listing.
-  ) else (
+where blender >nul 2>nul
+if errorlevel 1 (
+  echo [warn] blender not found in PATH - skipping listing / agent cards regeneration, syncing with existing files.
+) else (
+  if not "%1"=="--no-list" (
+    echo [1/3] regenerating asset listing with Blender...
     blender -b -c asset_listing generate .\
     if errorlevel 1 (
       echo [FAIL] asset_listing generate failed. Nothing was committed or pushed.
       exit /b 1
     )
   )
+  echo [2/3] regenerating agent cards from asset .blend files...
+  blender -b --factory-startup --python build_agent_cards.py
+  if errorlevel 1 (
+    echo [FAIL] build_agent_cards.py failed - see message above. Nothing was committed or pushed.
+    exit /b 1
+  )
 )
 
-echo [2/2] syncing metadata and pushing...
+echo [3/3] syncing metadata and pushing...
 python sync_meta.py --push
 if errorlevel 1 (
   echo [FAIL] sync_meta.py failed - see message above.

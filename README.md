@@ -7,7 +7,7 @@
 
 **唯一官方地址：** https://jiangelao.github.io/GN-gu_RemoteAssets/ （其它任何域名、镜像、网盘或群文件均非官方渠道）
 
-机器可读：`library.json`（字段与校验值）· `llms.txt`（给 AI 的站点说明）· `index.md`（本页纯文本版）
+机器可读：`library.json`（字段与校验值）· `llms.txt`（给 AI 的站点说明）· `index.md`（本页纯文本版） · `agent.md` / `agent-cards.json` / `gn_remote.py`（可选的 Agent 接入资料、从 .blend 自动导出的资产卡与单文件助手）
 
 ---
 
