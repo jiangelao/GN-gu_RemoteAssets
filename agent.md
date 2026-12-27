@@ -43,7 +43,7 @@
 
 ## 实测过的 Blender 5.2 行为事实
 
-以下都是 2026-12-25 在 Blender 5.2.0 LTS 上直接跑出来的观察，供实现时参考：
+以下都是在 Blender 5.2.0 LTS 上直接跑出来的观察（1–10 条为 2026-12-25，11–12 条为 2026-12-27 补充），供实现时参考：
 
 1. **原生远程资产库只有 UI 资产浏览器入口**：`bpy` 里没有可编程的远程资产列表/下载接口（`bpy.ops.asset.library_refresh` 在无 UI 上下文时 poll 失败；`asset_download` 需要资产浏览器内部 relative identifier）。经 HTTP 读站点 JSON 索引 + 直接下载 `.blend` 是可用路径。
 2. **安装给人类用的远程库**可用设置偏好脚本完成（见 `index.md` 的 `preferences.filepaths.asset_libraries` 片段，需 `use_online_access=True` 与 `bpy.ops.preferences.asset_library_add(type='REMOTE')`）。
@@ -51,10 +51,19 @@
 4. **追加节点组**：`bpy.data.libraries.load(path, link=False)` 里 `dt.node_groups = ["节点组名"]`，依赖的子节点组与材质会一起带进来；追加对象时，修改器引用的对象/集合（如闪电的目标球、雨的交互集合）也会随对象追加，但新对象/集合默认不挂在场景里，需要自己 link 到场景（否则不参与求值/渲染）。
 5. **材质指针跨文件会丢**：在源 `.blend` 的接口默认值里有材质的输入，append 到别的文件后可能变成 `None`；作者示例修改器的接线以卡片 `wiring` 为准（来源就是 `.blend` 里的示例物体）。示例对象本身 append 时其修改器值与接线会保留。
 6. **体积类材质输入可能未接**：例如 `烟雾模拟` 的 `烟雾材质` 示例里是 `None`，且该 `.blend` 里没有材质；此时需要的是带体积输出（Principled Volume / Volume Scatter 接到 Material Output 的 Volume）的材质。节点特征 `points_to_volume_nodes > 0` 是判断输出为体积的事实依据。
-7. **模拟缓存**：`node_group.simulation_zones > 0` 的资产（烟雾 1、雨 1、闪电 3）含模拟区；一次性把 `scene.frame_set(目标帧)` 跳过去时，部分效果只呈现新生状态。逐帧 `frame_set` 从 `frame_start` 到目标帧会建立缓存（烟雾 90 帧约 5 秒）；烘焙也可行。
+7. **模拟缓存**：`node_group.simulation_zones > 0` 的资产（烟雾 1、雨 1、闪电 3）含模拟区；一次性把 `scene.frame_set(目标帧)` 跳过去时，部分效果只呈现新生状态。逐帧 `frame_set` 从 `frame_start` 到目标帧会建立缓存（烟雾 90 帧约 5 秒）；烘焙也可行。注意该字段**只统计资产主节点组的顶层节点**，藏在子节点组里的嵌套模拟区不算在内（见第 11 条）。
 8. **曲线资产**：`粒子缕条` 的示例宿主是 `CURVE` 且 `bevel_depth=0`；给曲线设了 `bevel_depth > 0` 时实测该资产渲染无输出（全黑）。示例曲线数据上还挂了材质 `pa`。
 9. **示例灯光/相机/合成器**：部分资产的 `.blend` 里带作者布光、相机与合成器节点组（`Compositor Nodes`）。跨文件追加合成器节点组后，组内 `Render Layers` 节点的 `scene` 会指向随文件带进来的另一个 Scene（无相机），需要把它改回当前场景再赋给 `scene.compositing_node_group`，否则渲染返回 `CANCELLED`（`Cannot render, no camera`）。`粒子缕条`、`闪电附着`、`3D火焰` 的示例用了合成器辉光；不启用合成器时它们仍能渲染，但观感更暗。
 10. **示例场景参数**：作者示例的修改器值可能和接口默认值不同（如烟雾 `Density` 20 vs 默认 12、火焰/雨 `控制模式` 用 `操控器` 并带 `Position`、雨 `动画起始帧` 30）。卡片同时给了 `default` 与 `example_value`。
+11. **模拟区可能藏在子节点组里**：`build_agent_cards.py` 算 `simulation_zones` 时只数资产主节点组 `ng.nodes` 的顶层 `GeometryNodeSimulationInput`，不进子组。`3D火焰` 的卡片写 `simulation_zones: 0`，但它的子组里实际有 **2 个嵌套模拟区**：`粒子飘散系统`（火星粒子）与 `烟雾模拟`（烟雾）各 1 个（各含一对 Simulation Input/Output 节点）。也就是说 `3D火焰` 的火星/烟雾是**模拟**而非纯程序化：
+    - 要判断某资产到底有没有模拟，请递归子组找 `GeometryNodeSimulationInput/Output`，别只看卡片字段。
+    - `gn_remote.make_demo` 的自动预热（`prewarm=None` 时）看的是卡片字段，对 `3D火焰` **不会触发**；`apply_asset` 默认不预热，要显式传 `prewarm=True` 或 `frame=...`。若跳到某一帧单帧出图，自己从 `scene.frame_start` 逐帧 `scene.frame_set(f)` 走到目标帧，或传上述参数。
+12. **把资产追加进自己的工程后：只 `make_local()`，绝对不要手动删 `bpy.data.libraries`**：资产的子节点组可能带 `library` 指针（`3D火焰` 19 个子节点组里 13 个的库路径指向作者本机的 `...\Blender_Assets\Nodes\GemotryNodes\base_nodes.blend` 等，用户机上并不存在），追加后 `.blend` 里会留下 10–11 条 `bpy.data.libraries` 条目。
+    - **不本地化不影响使用**：实测直接保存、重开，粒子照常运动、渲染正常，也不弹缺库警告。是否本地化只是"工程要不要可拷走/自包含"的取舍，不是功能要求。
+    - 若要自包含：对带 `library` 的节点组循环做 `ID.make_local()`（`for _ in range(6): lg=[g for g in bpy.data.node_groups if g.library]; ...; g.make_local()`），直到没有 `g.library`。
+    - **本地化之后（或追加之后）绝对不要手动 `bpy.data.libraries.remove(...)`**：实测 Blender 5.2.0 LTS + `3D火焰`，`make_local()` 本身无害；但只要手动删库条目，**保存后重开**火星粒子会全部冻在原地——当次会话还正常，重开后实例数量照常增长、尺寸照常缩小，但坐标逐帧不变；只删库不本地化更糟，保存/重开可能直接卡死。只 `make_local()`、不删库时，保存重开 Blender 会自动把空库条目清成 0（`bpy.data.libraries == []`、所有节点组 `library is None`），无需你动手清。
+    - 已经手动删过库的工程在内存里救不回来，请重来一遍：重新追加资产（或重建工程）→ 只 `make_local()` → 不再碰 `bpy.data.libraries`。
+    - 自检粒子/模拟是否真的在动：用 `depsgraph.object_instances` 过滤 `inst.is_instance and inst.parent.original == 宿主`，比较相邻两帧（如第 60/61 帧）的 `inst.matrix_world.translation` 是否变化。只看实例数量或缩放会误判——冻住时它们照样在变。
 
 ## `gn_remote.py` 可选助手
 
