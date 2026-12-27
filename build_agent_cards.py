@@ -82,6 +82,35 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def count_simulation_zones(tree, _memo=None, _stack=None):
+    """递归统计节点组及其子节点组里的模拟区数量（每个 GeometryNodeSimulationInput 记 1 个）。
+
+    只数资产主节点组的顶层节点会漏掉藏在子节点组里的嵌套模拟区：例如 `3D火焰`
+    的主组里没有模拟节点，但子组 `粒子飘散系统`（火星粒子）与 `烟雾模拟`（烟雾）
+    各含 1 个（2026-12-27 起改为递归统计）。同一子组被引用多次按多次计；带循环
+    引用保护，按节点组名做记忆化。
+    """
+    if tree is None:
+        return 0
+    if _memo is None:
+        _memo = {}
+    if tree.name in _memo:
+        return _memo[tree.name]
+    if _stack is None:
+        _stack = set()
+    if tree.name in _stack:
+        return 0
+    _stack.add(tree.name)
+    total = sum(1 for n in tree.nodes if n.bl_idname == "GeometryNodeSimulationInput")
+    for n in tree.nodes:
+        sub = getattr(n, "node_tree", None)
+        if sub is not None and sub is not tree:
+            total += count_simulation_zones(sub, _memo, _stack)
+    _stack.discard(tree.name)
+    _memo[tree.name] = total
+    return total
+
+
 def jsonable(v):
     if v is None or isinstance(v, (bool, int, float, str)):
         if isinstance(v, float):
@@ -177,7 +206,7 @@ def extract_for_asset(asset_entry, group_name, blend_path):
     node_types = [n.bl_idname for n in ng.nodes]
     features = {
         "total_nodes": len(ng.nodes),
-        "simulation_zones": node_types.count("GeometryNodeSimulationInput"),
+        "simulation_zones": count_simulation_zones(ng),
         "bake_nodes": node_types.count("GeometryNodeBake"),
         "points_to_volume_nodes": node_types.count("GeometryNodePointsToVolume"),
         "set_material_nodes": node_types.count("GeometryNodeSetMaterial"),

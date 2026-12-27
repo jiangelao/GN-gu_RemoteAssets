@@ -22,7 +22,7 @@
     "特效类": 2
   },
   "published": "2026-12-24",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "api": {
     "v1": {
       "index_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/_v1/asset-index.json",
@@ -47,7 +47,7 @@
     "guide": "https://jiangelao.github.io/GN-gu_RemoteAssets/agent.md",
     "cards": "https://jiangelao.github.io/GN-gu_RemoteAssets/agent-cards.json",
     "cards_schema": "gn-gu-remote-asset-cards/1.0",
-    "cards_generated": "2026-12-25",
+    "cards_generated": "2026-12-27",
     "helper": "https://jiangelao.github.io/GN-gu_RemoteAssets/gn_remote.py",
     "note": "机器可读事实卡由每个 .blend 自动导出（build_agent_cards.py）；gn_remote.py 是可选的单文件助手；Blender 原生远程库流程不变。"
   }

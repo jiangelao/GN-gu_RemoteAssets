@@ -24,7 +24,7 @@ https://jiangelao.github.io/GN-gu_RemoteAssets/
 | Blender 最低版本 | 5.2 |
 | 资产数量 | 7（模拟类 5 · 特效类 2） |
 | 许可 | 免费商用 · 禁止转售与再分发 |
-| 更新时间 | 2026-12-25 |
+| 更新时间 | 2026-12-27 |
 | 资产列表 SHA-256 | ff4806634f011c12bcffa3559fc7fbb88b169eea86027bfe76a8498ca5123e83 |
 
 机器可读版本：`library.json` · `llms.txt` · 本文件 `index.md`。以下脚本在 Blender 5.2 下实测通过；同一地址已配置过时不会重复添加。

@@ -1,6 +1,6 @@
 {
   "schema": "gn-gu-remote-asset-cards/1.0",
-  "generated": "2026-12-25",
+  "generated": "2026-12-27",
   "library": {
     "name": "几何节点咕的远程资产库",
     "official_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
@@ -23,7 +23,7 @@
       "node_group": {
         "name": "3D火焰",
         "total_nodes": 144,
-        "simulation_zones": 0,
+        "simulation_zones": 2,
         "bake_nodes": 1,
         "points_to_volume_nodes": 0,
         "set_material_nodes": 3,
@@ -2528,7 +2528,7 @@
       "node_group": {
         "name": "雨模拟",
         "total_nodes": 85,
-        "simulation_zones": 1,
+        "simulation_zones": 2,
         "bake_nodes": 0,
         "points_to_volume_nodes": 0,
         "set_material_nodes": 1,

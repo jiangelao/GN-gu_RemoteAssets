@@ -188,7 +188,11 @@ def main():
     p = repo / "sitemap.xml"
     if p.exists():
         t0 = p.read_text("utf-8")
-        t = sub_once(t0, r"(<lastmod>)[^<]*(</lastmod>)", lambda m: m.group(1) + day + m.group(2), "sitemap lastmod")
+        # sitemap 有多个 <url> 条目（首页 / agent.md / agent-cards.json / gn_remote.py），全部更新 lastmod
+        # 注意别用 n 当计数：main() 里的 n 是资产数量，会被 f-string 提交消息用掉
+        t, cnt = re.subn(r"(<lastmod>)[^<]*(</lastmod>)", lambda m: m.group(1) + day + m.group(2), t0)
+        if cnt == 0:
+            die("sitemap.xml 里没找到 <lastmod> —— 看一眼再改脚本")
         save("sitemap.xml", t0, t)
 
     print(f"[ok] {sentence} · 最低 Blender {min_ver} · sha256 {sha[:12]}…{sha[-4:]} · 更新 {day}")
