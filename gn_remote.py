@@ -80,7 +80,8 @@ def _abs_url(rel):
         return rel
     if rel.startswith("http://") or rel.startswith("https://"):
         return rel
-    return BASE_URL + rel.lstrip("/")
+    # 资产名含中文：路径必须 percent-encode，否则 urllib 在 HTTP 下会抛 UnicodeEncodeError
+    return BASE_URL + urllib.parse.quote(rel.lstrip("/"), safe="/")
 
 
 def get_library(refresh=False):
