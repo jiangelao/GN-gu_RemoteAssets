@@ -81,10 +81,17 @@ ul.plain{margin:0;padding-left:18px}
 ul.plain li{margin:6px 0}
 .faq p{margin:10px 0 0;font-size:14px;color:var(--sub)}
 .faq strong{color:var(--ink);font-size:15px}
-.contact{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
-.contact .txt{flex:1;min-width:260px}
-.contact img{width:200px;height:200px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
-.contact a{color:var(--accent);text-decoration:none;border-bottom:1px solid #f3c9b3;word-break:break-all}
+.shop p{margin:0 0 14px;font-size:15px}
+.shop-link{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:9px 16px;border-radius:9px}
+.shop-link:hover{background:#9a3409}
+.same-name{font-size:17px;font-weight:600;margin:0 0 10px}
+.channel{font-size:14px;color:var(--sub);margin:0 0 14px}
+.channel a{color:var(--accent);text-decoration:none;border-bottom:1px solid #f3c9b3;word-break:break-all}
+.feedback{font-size:15px;margin:0}
+.wechat{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.wechat img{width:180px;height:180px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px}
+.wx-label{font-size:15px;font-weight:600;margin:0 0 4px}
+.wx-tip{font-size:13px;color:var(--sub);margin:0}
 .official{background:#fff8f0;border:1px solid #f3d9c3;border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0 0}
 .official code{font-size:13px;word-break:break-all}
 .spec{width:100%;border-collapse:collapse;font-size:14px}
@@ -202,15 +209,24 @@ print("OK:", lib.name, lib.remote_url)</code></pre>
     <p>偏好设置 → 文件路径 → 资产库，选中这个库移除即可。</p>
   </div>
 
+  <h2>我的小店</h2>
+  <div class="card shop">
+    <p>小店里有更多实用好物，快来看看有没有你需要的！</p>
+    <a class="shop-link" href="https://mbd.pub/o/jiangelao/work" target="_blank" rel="noopener">mbd.pub/o/jiangelao/work →</a>
+  </div>
+
   <h2>找到我</h2>
-  <div class="card contact">
-    <div class="txt">
-      <p style="margin:0 0 10px"><strong>我的小店</strong>　<a href="https://mbd.pub/o/jiangelao/work" target="_blank" rel="noopener">mbd.pub/o/jiangelao/work</a></p>
-      <p style="margin:0 0 10px"><strong>支持我</strong>　<a href="https://afdian.com/a/lvxingxiao" target="_blank" rel="noopener">afdian.com/a/lvxingxiao</a></p>
-      <p style="margin:0 0 10px"><strong>B站</strong>　<a href="https://space.bilibili.com/3546836702857435" target="_blank" rel="noopener">space.bilibili.com/3546836702857435</a></p>
-      <p style="margin:0"><strong>有事找我</strong>　扫码加微信，备注「资产」</p>
+  <div class="card findme">
+    <p class="same-name">“几何节点咕”全网同名</p>
+    <p class="channel">B站：<a href="https://space.bilibili.com/3546836702857435" target="_blank" rel="noopener">space.bilibili.com/3546836702857435</a></p>
+    <p class="feedback">如果在线资产有任何 bug、缺陷、使用问题，欢迎向我反馈，让我们一起打造资产库，让更多人受益。</p>
+    <div class="wechat">
+      <img src="wechat-qr.png" alt="几何节点咕微信二维码" width="180" height="180">
+      <div>
+        <p class="wx-label">我的微信</p>
+        <p class="wx-tip">扫码添加，备注「资产」</p>
+      </div>
     </div>
-    <img src="wechat-qr.png" alt="微信二维码" width="200" height="200">
   </div>
 
   <footer>© 2026 几何节点咕 · 官方库地址：https://jiangelao.github.io/GN-gu_RemoteAssets/</footer>
