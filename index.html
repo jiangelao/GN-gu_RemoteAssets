@@ -93,6 +93,8 @@ ul.plain li{margin:6px 0}
 .spec td code{word-break:break-all}
 pre.code{background:#f6f2ec;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;line-height:1.6;overflow-x:auto;margin:10px 0 0}
 footer{color:var(--sub);font-size:13px;margin-top:48px}
+/* 只给 AI / 自动化读的字段块：视觉上裁成 1px 不可见（不占版面），文本仍在 DOM 里可被文本提取读到；读屏器由 aria-hidden 排除 */
+.ai-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -120,6 +122,8 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
     </ol>
   </div>
 
+  <!-- 机器可读：给 AI / 自动化直接抄的字段（对人隐藏，不占版面；文本仍在 HTML/DOM 中供 AI 与自动化读取） -->
+  <div class="ai-only" aria-hidden="true" inert>
   <h2 id="agent">给 AI / 自动化：可直接抄的字段</h2>
   <div class="card">
     <table class="spec">
@@ -149,6 +153,7 @@ if lib is None:
 lib.name = NAME
 bpy.ops.wm.save_userpref()
 print("OK:", lib.name, lib.remote_url)</code></pre>
+  </div>
   </div>
 
   <h2>里面有什么</h2>
