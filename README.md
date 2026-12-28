@@ -63,11 +63,18 @@
 
 ---
 
+## 我的小店
+
+小店里有更多实用好物，快来看看有没有你需要的！
+
+- 面包多：<https://mbd.pub/o/jiangelao/work>
+
 ## 找到我
 
-- **我的小店** → 面包多：<https://mbd.pub/o/jiangelao/work>
-- **支持我** → 爱发电：<https://afdian.com/a/lvxingxiao>
-- **B站** → 主页：<https://space.bilibili.com/3546836702857435>
-- **有事找我** → 扫码加微信（备注「资产」）
+“几何节点咕”全网同名
 
-<img src="wechat-qr.png" alt="微信二维码" width="200">
+- **B站**（主要活跃在 B 站）：<https://space.bilibili.com/3546836702857435>
+- 如果在线资产有任何 bug、缺陷、使用问题，欢迎向我反馈，让我们一起打造资产库，让更多人受益。
+- 微信：扫码添加，备注「Blender 在线资产库反馈」
+
+<img src="wechat-qr.png" alt="微信二维码" width="180">
