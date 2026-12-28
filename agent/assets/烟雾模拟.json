@@ -1,0 +1,358 @@
+{
+  "schema": "gn-gu-remote-asset-card/1.0",
+  "generated": "2026-12-28",
+  "library": {
+    "name": "几何节点咕的远程资产库",
+    "official_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+    "official_statement": "这是几何节点咕在线远程资产库的唯一官方地址；其它任何域名、镜像、网盘或群文件均非官方渠道。",
+    "blender_min": "5.2",
+    "license": "免费商用 · 禁止转售与再分发"
+  },
+  "about": "Facts extracted automatically from the asset's .blend by build_agent_cards.py. inputs[].key is the live socket identifier used by modifier.properties.inputs (the Blender version these facts were verified on is recorded in library.json agent.facts_verified_on); labels can repeat, keys do not (see duplicate_labels). example.wiring / inputs[].example_value come from the author's example object in the asset file. docs.url is the asset's own 在线文档 link. notes (hand-written) are merged in by build_agent_index.py; usage_page is the human-readable page.",
+  "name": "烟雾模拟",
+  "description": "烟雾模拟，自带碰撞交互",
+  "asset_file": "AssetsFiles/烟雾模拟.blend",
+  "id_type": "NODETREE",
+  "blender_min": "5.2",
+  "thumbnail_url": "AssetsFiles/%E7%83%9F%E9%9B%BE%E6%A8%A1%E6%8B%9F_thumbnails/Nodetree/.webp",
+  "license": "免费商用 · 禁止转售与再分发",
+  "node_group": {
+    "name": "烟雾模拟",
+    "total_nodes": 89,
+    "simulation_zones": 1,
+    "subgroups": 3,
+    "external_library_refs": 3,
+    "bake_nodes": 1,
+    "points_to_volume_nodes": 1,
+    "set_material_nodes": 1,
+    "scene_time_nodes": 4,
+    "resample_curve_nodes": 0,
+    "sample_curve_nodes": 0
+  },
+  "docs": {
+    "url": "https://jcnuryro873h.feishu.cn/docx/LqRad9uhNoj353xsqvpcBO4KnBd?from=from_copylink"
+  },
+  "host": {
+    "types": [
+      "MESH"
+    ],
+    "example_object": "Plane"
+  },
+  "example": {
+    "object": "Plane",
+    "type": "MESH",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions": [
+      2.0,
+      2.0,
+      0.0
+    ],
+    "data_name": "Plane",
+    "data_materials": [],
+    "modifier": "GeometryNodes",
+    "mesh": {
+      "vertices": 4,
+      "polygons": 1
+    }
+  },
+  "wiring": {
+    "Socket_14": {
+      "key": "Socket_14",
+      "label": "交互物体",
+      "kind": "object",
+      "name": "Cube",
+      "target_type": "MESH"
+    }
+  },
+  "unwired_id_inputs": [
+    {
+      "key": "Socket_19",
+      "label": "烟雾材质",
+      "kind": "material"
+    },
+    {
+      "key": "Socket_16",
+      "label": "交互集合",
+      "kind": "collection"
+    }
+  ],
+  "materials_in_file": [],
+  "collections_in_file": [],
+  "scene": {
+    "frame_current": 0,
+    "frame_start": 1,
+    "frame_end": 250,
+    "fps": 30,
+    "engine": "CYCLES",
+    "view_transform": "ACES 2.0",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": null,
+    "has_compositor": false,
+    "compositor_group": null,
+    "lights": []
+  },
+  "inputs": [
+    {
+      "key": "Socket_0",
+      "label": "Geometry",
+      "type": "geometry",
+      "socket_type": "NodeSocketGeometry",
+      "panel": "",
+      "description": "",
+      "default": null,
+      "example_value": null,
+      "role": "geometry"
+    },
+    {
+      "key": "Socket_21",
+      "label": "在线文档",
+      "type": "string",
+      "socket_type": "NodeSocketString",
+      "panel": "",
+      "description": "复制链接在浏览器中打开即可查看本资产的在线使用文档",
+      "default": "https://jcnuryro873h.feishu.cn/docx/LqRad9uhNoj353xsqvpcBO4KnBd?from=from_copylink",
+      "example_value": "https://jcnuryro873h.feishu.cn/docx/LqRad9uhNoj353xsqvpcBO4KnBd?from=from_copylink",
+      "role": "doc"
+    },
+    {
+      "key": "Socket_2",
+      "label": "Density",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "烟雾密度",
+      "default": 12.0,
+      "example_value": 20.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_3",
+      "label": "生命周期",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "",
+      "description": "烟雾的持续存在时间",
+      "default": 90,
+      "example_value": 90,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_4",
+      "label": "半径",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "烟雾的细腻程度",
+      "default": 0.25,
+      "example_value": 0.25,
+      "min": 0.0,
+      "max": 1.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_19",
+      "label": "烟雾材质",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "",
+      "description": "",
+      "default": null,
+      "example_value": null,
+      "role": "param"
+    },
+    {
+      "key": "Socket_17",
+      "label": "散布频率",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "",
+      "description": "烟雾释放的频率(次/秒)，不应高于输出帧率",
+      "default": 30,
+      "example_value": 30,
+      "min": 0,
+      "max": 240,
+      "role": "param"
+    },
+    {
+      "key": "Socket_18",
+      "label": "显示发射源",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "",
+      "description": "是否显示烟雾的发射源",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_20",
+      "label": "转化为体积",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "",
+      "description": "是否将烟雾粒子转换为体积",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_15",
+      "label": "交互方式",
+      "type": "menu",
+      "socket_type": "NodeSocketMenu",
+      "panel": "",
+      "description": "",
+      "default": "物体",
+      "example_value": "物体",
+      "menu": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_14",
+      "label": "交互物体",
+      "type": "object",
+      "socket_type": "NodeSocketObject",
+      "panel": "",
+      "description": "选择要交互的物体",
+      "default": null,
+      "example_value": "Cube",
+      "role": "param"
+    },
+    {
+      "key": "Socket_16",
+      "label": "交互集合",
+      "type": "collection",
+      "socket_type": "NodeSocketCollection",
+      "panel": "",
+      "description": "选择要交互的集合",
+      "default": null,
+      "example_value": null,
+      "role": "param"
+    },
+    {
+      "key": "Socket_13",
+      "label": "布朗运动强度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "物理",
+      "description": "烟雾颗粒布朗运动的强度",
+      "default": 0.30000001192092896,
+      "example_value": 0.30000001192092896,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_5",
+      "label": "升力",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "物理",
+      "description": "烟雾上升的加速度",
+      "default": 12.0,
+      "example_value": 12.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_6",
+      "label": "重力g",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "物理",
+      "description": "烟雾颗粒所受到的重力",
+      "default": -10.0,
+      "example_value": -9.9399995803833,
+      "min": -10000.0,
+      "max": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_8",
+      "label": "湍流强度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "物理 / 湍流",
+      "description": "湍流力场的强度",
+      "default": 8.0,
+      "example_value": 8.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_10",
+      "label": "噪波缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "物理 / 湍流",
+      "description": "湍流影响的尺寸",
+      "default": 0.6000000238418579,
+      "example_value": 0.5,
+      "min": 0.0,
+      "max": 1000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_11",
+      "label": "变化频率",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "物理 / 湍流",
+      "description": "湍流力场的变化频率",
+      "default": 0.6000000238418579,
+      "example_value": 0.6000000238418579,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Geometry",
+      "key": "Socket_1",
+      "type": "geometry"
+    }
+  ],
+  "duplicate_labels": {},
+  "usage_page": "agent/assets/烟雾模拟.md",
+  "asset_url": "AssetsFiles/%E7%83%9F%E9%9B%BE%E6%A8%A1%E6%8B%9F.blend",
+  "size_bytes": 186093,
+  "sha256": "55842060dff97286033fc5f013c9b497829d9d777772713b857d426c1e80c4d2",
+  "category": "模拟类",
+  "notes": {
+    "summary": "从表面冒出、往上翻卷的烟，可以撞击指定物体",
+    "tags": [
+      "烟",
+      "烟雾",
+      "体积",
+      "模拟"
+    ],
+    "pitfalls": [
+      "烟雾材质示例里是空的，且该 .blend 里没有可用材质：必须自建带体积输出的材质（Principled Volume 或 Volume Scatter 接到 Material Output 的 Volume）并在「烟雾材质」里选它，否则看不到烟",
+      "有 1 个模拟区：直接跳帧只有贴地烟团，需从 frame_start 逐帧预热（约 90 帧，数秒）或烘焙",
+      "实体模式看不到烟，要切渲染预览或实际渲染",
+      "交互物体示例接的是 Cube；交互集合示例未接"
+    ]
+  }
+}

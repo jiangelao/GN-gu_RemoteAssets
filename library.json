@@ -22,7 +22,7 @@
     "特效类": 2
   },
   "published": "2026-12-24",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "api": {
     "v1": {
       "index_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/_v1/asset-index.json",
@@ -45,10 +45,16 @@
   },
   "agent": {
     "guide": "https://jiangelao.github.io/GN-gu_RemoteAssets/agent.md",
-    "cards": "https://jiangelao.github.io/GN-gu_RemoteAssets/agent-cards.json",
-    "cards_schema": "gn-gu-remote-asset-cards/1.0",
-    "cards_generated": "2026-12-27",
+    "facts": "https://jiangelao.github.io/GN-gu_RemoteAssets/agent/facts.md",
+    "index": "https://jiangelao.github.io/GN-gu_RemoteAssets/agent/index.json",
+    "assets_dir": "https://jiangelao.github.io/GN-gu_RemoteAssets/agent/assets/",
+    "index_schema": "gn-gu-remote-agent-index/1.0",
+    "card_schema": "gn-gu-remote-asset-card/1.0",
+    "generated": "2026-12-28",
+    "facts_verified_on": [
+      "5.2.0 LTS"
+    ],
     "helper": "https://jiangelao.github.io/GN-gu_RemoteAssets/gn_remote.py",
-    "note": "机器可读事实卡由每个 .blend 自动导出（build_agent_cards.py）；gn_remote.py 是可选的单文件助手；Blender 原生远程库流程不变。"
+    "note": "指引分四层：agent.md（通用）→ agent/facts.md（通用行为事实）→ agent/index.json（资产索引）→ agent/assets/<名称>.{md,json}（单资产用法页 / 机器卡，由 .blend 自动导出）；gn_remote.py 是可选助手；Blender 原生远程库流程不变。"
   }
 }

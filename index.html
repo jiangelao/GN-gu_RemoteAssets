@@ -109,7 +109,7 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
   <div class="tag">Blender 5.2+ · 免费</div>
   <h1>几何节点咕的远程资产库</h1>
   <p class="lead">免费的 Blender 几何节点资产。粘贴一行地址，它们直接出现在你的资产浏览器里；作者更新了，你这边自动拿到，不用重新下载。</p>
-  <p class="warn">需要 Blender 5.2 或更新 —— 5.0 / 5.1 看不到这个库，不是安装错了。</p>
+  <p class="warn">需要 Blender 5.2 或更新 —— 更旧的版本看不到这个库，不是安装错了。</p>
   <p class="note">用的是 Blender 自带的「远程资产库」功能，不用装插件。</p>
   <p class="official"><strong>唯一官方地址</strong>（其它任何域名、镜像、网盘或群文件均非官方渠道）：<code>https://jiangelao.github.io/GN-gu_RemoteAssets/</code></p>
   <p class="count">当前数量：<strong id="asset-count">以资产浏览器里实际看到的为准</strong></p>
@@ -139,11 +139,11 @@ footer{color:var(--sub);font-size:13px;margin-top:48px}
       <tr><th>Blender 最低版本</th><td>5.2</td></tr>
       <tr><th>资产数量</th><td>7（模拟类 5 · 特效类 2）</td></tr>
       <tr><th>许可</th><td>免费商用 · 禁止转售与再分发</td></tr>
-      <tr><th>更新时间</th><td>2026-12-27</td></tr>
+      <tr><th>更新时间</th><td>2026-12-28</td></tr>
       <tr><th>资产列表 SHA-256</th><td><code>ff4806634f011c12bcffa3559fc7fbb88b169eea86027bfe76a8498ca5123e83</code></td></tr>
     </table>
     <p class="note">机器可读版本：<a href="library.json">library.json</a> · <a href="llms.txt">llms.txt</a> · <a href="index.md">index.md</a>。下面脚本在 Blender 5.2 下实测通过；同一地址已配置过时不会重复添加。</p>
-    <p class="note">AI / 自动化调用（可选，不影响上面的 Blender 原生接入）：<a href="agent.md">agent.md</a> · <a href="agent-cards.json">agent-cards.json</a> · <a href="gn_remote.py">gn_remote.py</a>。</p>
+    <p class="note">AI / 自动化调用（可选，不影响上面的 Blender 原生接入）：<a href="agent.md">agent.md</a>（通用指引，先读它）· <a href="agent/facts.md">agent/facts.md</a> · <a href="agent/index.json">agent/index.json</a> · <a href="gn_remote.py">gn_remote.py</a>。</p>
 <pre class="code"><code>import bpy
 
 URL = "https://jiangelao.github.io/GN-gu_RemoteAssets/"

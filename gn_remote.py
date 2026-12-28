@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 """gn_remote.py — 几何节点咕远程资产库的通用取用助手（单文件，零第三方依赖）。
 
-它只是「可选工具」：唯一的机器可读事实来源是站点上的 agent-cards.json；
-本文件把其中重复的机械动作（下载校验、追加节点组、接示例材质/对象、
-模拟预热、出预览图）包成函数，方便任何能跑 Python / Blender 的 Agent 或脚本调用。
+它只是「可选工具」：机器可读事实来源是站点上的 `agent/index.json`（资产索引）与
+`agent/assets/<名称>.json`（单资产机器卡，由 .blend 自动导出）；本文件把其中重复的
+机械动作（下载校验、追加节点组、接示例材质/对象、模拟预热、出预览图）包成函数，
+方便任何能跑 Python / Blender 的 Agent 或脚本调用。
 不强制任何使用方式，可整份复制、只抄其中一段，或完全不用它。
 
 两种用法
@@ -40,11 +41,11 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-__version__ = "1.0.1"
+__version__ = "1.1.0"
 
 BASE_URL = (os.environ.get("GN_REMOTE_BASE") or "https://jiangelao.github.io/GN-gu_RemoteAssets/").rstrip("/") + "/"
 LIBRARY_URL = BASE_URL + "library.json"
-CARDS_URL = BASE_URL + "agent-cards.json"
+INDEX_URL = BASE_URL + "agent/index.json"
 USER_AGENT = "gn-remote-helper/" + __version__
 
 try:
@@ -74,63 +75,100 @@ def _get_json(url, refresh=False):
     return data
 
 
+def _abs_url(rel):
+    if not rel:
+        return rel
+    if rel.startswith("http://") or rel.startswith("https://"):
+        return rel
+    return BASE_URL + rel.lstrip("/")
+
+
 def get_library(refresh=False):
     """站点 library.json 的全部字段。"""
     return _get_json(LIBRARY_URL, refresh=refresh)
 
 
-def get_cards(refresh=False):
-    """agent-cards.json 全部内容（schema / library / assets）。"""
-    return _get_json(CARDS_URL, refresh=refresh)
+def get_index(refresh=False):
+    """agent/index.json：资产索引（每资产一行摘要 + card/usage 相对路径）。"""
+    return _get_json(INDEX_URL, refresh=refresh)
+
+
+def _index_entry(asset):
+    """把名称 / 序号 / 索引条目 / 机器卡 统一成一条索引条目。"""
+    entries = get_index().get("assets", [])
+    if isinstance(asset, int):
+        return entries[asset]
+    if isinstance(asset, dict) and "name" in asset and ("card" in asset or "inputs" in asset):
+        if "card" in asset:
+            return asset
+        # 已经是机器卡：回到索引里找同名条目
+        for e in entries:
+            if e["name"] == asset["name"]:
+                return e
+    s = str(asset).strip()
+    for e in entries:
+        if e["name"] == s:
+            return e
+    low = s.casefold()
+    for e in entries:
+        if e["name"].casefold() == low:
+            return e
+    hits = [e for e in entries
+            if low in e["name"].casefold()
+            or low in (e.get("summary") or "").casefold()
+            or any(low in str(t).casefold() for t in (e.get("tags") or []))]
+    names = "、".join(e["name"] for e in entries)
+    if len(hits) == 1:
+        return hits[0]
+    if hits:
+        raise ValueError(f"“{asset}” 匹配到多个资产：{'、'.join(e['name'] for e in hits)}；可用名称：{names}")
+    raise ValueError(f"找不到资产 “{asset}”；可用名称：{names}")
+
+
+def get_card(asset, refresh=False):
+    """单资产机器卡（agent/assets/<名称>.json）；asset 可为名称、序号、索引条目或机器卡本身。"""
+    if isinstance(asset, dict) and "inputs" in asset and "node_group" in asset:
+        return asset
+    entry = _index_entry(asset)
+    return _get_json(_abs_url(entry["card"]), refresh=refresh)
 
 
 def list_assets():
-    """资产摘要列表（名称、分类、宿主类型、是否有模拟区、文档链接等）。"""
-    cards = get_cards()
+    """资产摘要列表（来自 agent/index.json：名称、一句话、分类、标签、宿主类型、是否模拟/体积、卡与用法页 URL）。"""
+    idx = get_index()
     out = []
-    for c in cards.get("assets", []):
-        ng = c.get("node_group", {})
-        ex = c.get("example") or {}
+    for e in idx.get("assets", []):
         out.append({
-            "name": c["name"],
-            "description": c.get("description", ""),
-            "category": c.get("category", ""),
-            "host_types": (c.get("host") or {}).get("types", []),
-            "example_object": (c.get("host") or {}).get("example_object"),
-            "blender_min": c.get("blender_min"),
-            "simulation_zones": ng.get("simulation_zones", 0),
-            "points_to_volume_nodes": ng.get("points_to_volume_nodes", 0),
-            "doc_url": (c.get("docs") or {}).get("url"),
-            "asset_url": BASE_URL + c.get("asset_url", ""),
-            "sha256": c.get("sha256"),
-            "example_frame": (c.get("scene") or {}).get("frame_current"),
-            "inputs": len(c.get("inputs", [])),
+            "name": e["name"],
+            "summary": e.get("summary", ""),
+            "category": e.get("category", ""),
+            "tags": e.get("tags", []),
+            "host_types": e.get("host_types", []),
+            "simulation": e.get("simulation", False),
+            "volume": e.get("volume", False),
+            "card": _abs_url(e.get("card", "")),
+            "usage": _abs_url(e.get("usage", "")),
         })
     return out
 
 
 def find_asset(asset):
-    """按名称（精确、忽略大小写、唯一子串）或序号取一张资产卡。"""
-    cards = get_cards().get("assets", [])
-    if isinstance(asset, dict):
-        return asset
-    if isinstance(asset, int):
-        return cards[asset]
-    s = str(asset).strip()
-    for c in cards:
-        if c["name"] == s:
-            return c
-    low = s.casefold()
-    for c in cards:
-        if c["name"].casefold() == low:
-            return c
-    hits = [c for c in cards if low in c["name"].casefold() or low in c.get("description", "").casefold()]
-    if len(hits) == 1:
-        return hits[0]
-    names = "、".join(c["name"] for c in cards)
-    if hits:
-        raise ValueError(f"“{asset}” 匹配到多个资产：{'、'.join(c['name'] for c in hits)}；可用名称：{names}")
-    raise ValueError(f"找不到资产 “{asset}”；可用名称：{names}")
+    """按名称（精确、忽略大小写、唯一子串 / 标签）或序号取一张资产机器卡（agent/assets/<名称>.json）。"""
+    return get_card(asset)
+
+
+def check_blender():
+    """对比当前 Blender 与 library.json.blender_version_min；返回 {ok, current, required}（不在 Blender 里时 current 为 None）。"""
+    req = str(get_library().get("blender_version_min", ""))
+
+    def _t(v):
+        return tuple(int(p) for p in str(v).split(".") if p.isdigit())
+
+    cur = ".".join(str(x) for x in bpy.app.version[:3]) if bpy is not None else None
+    ok = None
+    if cur and req:
+        ok = _t(cur) >= _t(req)
+    return {"ok": ok, "current": cur, "required": req}
 
 
 # ----------------------------------------------------------------------------
@@ -842,13 +880,17 @@ def _cli(argv):
 
     if cmd in ("info", "library"):
         _print_json(get_library()); return 0
+    if cmd == "check":
+        _print_json(check_blender()); return 0
+    if cmd == "index":
+        _print_json(get_index()); return 0
     if cmd == "list":
         _print_json(list_assets()); return 0
-    if cmd == "cards":
+    if cmd in ("cards", "card"):
         if rest and not rest[0].startswith("-"):
             _print_json(find_asset(rest[0]))
         else:
-            _print_json(get_cards())
+            _print_json(get_index())
         return 0
     if cmd == "download":
         out = opt("--out")
@@ -875,7 +917,7 @@ def _cli(argv):
                       resolution=int(res))
         _print_json(r)
         return 0
-    print(f"未知子命令 {cmd!r}；可用：list / cards [名称] / download <名称> --out DIR / install / demo <名称> --out PNG [--frame N] [--res N]")
+    print(f"未知子命令 {cmd!r}；可用：list / index / card [名称] / check / download <名称> --out DIR / install / demo <名称> --out PNG [--frame N] [--res N]")
     return 2
 
 
@@ -887,4 +929,10 @@ def _bpy_argv():
 
 
 if __name__ == "__main__":
-    sys.exit(_cli(_bpy_argv()))
+    try:
+        sys.exit(_cli(_bpy_argv()))
+    except SystemExit:
+        raise
+    except Exception as e:  # 给 Agent 消费：失败也给一行可解析 JSON（可用名称等已在消息里）
+        _print_json({"ok": False, "error": f"{type(e).__name__}: {e}"})
+        sys.exit(1)

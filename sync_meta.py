@@ -84,22 +84,38 @@ def main():
     if not assets:
         die(f"{pages[0]['url']} 里没有 assets")
 
-    # 校验 agent-cards.json 与当前资产列表一致（不一致说明资产增删/改名/更新后没重导卡片）
-    cards_path = repo / "agent-cards.json"
-    if not cards_path.exists():
-        die("缺少 agent-cards.json —— 先跑 build_agent_cards.py（publish.bat 会自动跑）")
-    cards = json.loads(cards_path.read_text("utf-8"))
-    if not str(cards.get("schema", "")).startswith("gn-gu-remote-asset-cards/"):
-        die("agent-cards.json 的 schema 不对 —— 先重跑 build_agent_cards.py")
-    cnames = [c.get("name") for c in (cards.get("assets") or [])]
+    # 校验 agent 指引层与当前资产列表一致（不一致说明资产增删/改名/更新后没重导卡片或没重建索引）
+    index_path = repo / "agent" / "index.json"
+    if not index_path.exists():
+        die("缺少 agent/index.json —— 先跑 build_agent_index.py（publish.bat 会自动跑）")
+    agent_index = json.loads(index_path.read_text("utf-8"))
+    if not str(agent_index.get("schema", "")).startswith("gn-gu-remote-agent-index/"):
+        die("agent/index.json 的 schema 不对 —— 先重跑 build_agent_index.py")
+    inames = [x.get("name") for x in (agent_index.get("assets") or [])]
     anames = [a.get("name") for a in assets]
-    if cnames != anames:
-        die("agent-cards.json 与资产列表的资产名/顺序不一致（资产有增删/改名）—— 先重跑 build_agent_cards.py")
+    if inames != anames:
+        die("agent/index.json 与资产列表的资产名/顺序不一致（资产有增删/改名）—— 先重跑 build_agent_cards.py + build_agent_index.py")
     file_hash = {f["path"]: (f.get("hash", "").split(":")[-1].lower()) for f in (asset_page.get("files") or [])}
-    for a, c in zip(assets, cards["assets"]):
+    for a in assets:
+        name = a.get("name")
+        cp = repo / "agent" / "assets" / f"{name}.json"
+        if not cp.exists():
+            die(f"缺少 agent/assets/{name}.json —— 先重跑 build_agent_cards.py")
+        c = json.loads(cp.read_text("utf-8"))
+        if not str(c.get("schema", "")).startswith("gn-gu-remote-asset-card/"):
+            die(f"agent/assets/{name}.json 的 schema 不对 —— 先重跑 build_agent_cards.py")
         for rel in a.get("files", []):
             if c.get("asset_file") != rel or c.get("sha256") != file_hash.get(rel):
-                die(f"{a.get('name')} 的 agent-cards.json 数据已过期（.blend 哈希与资产列表不一致）—— 先重跑 build_agent_cards.py")
+                die(f"{name} 的 agent/assets 卡片已过期（.blend 哈希与资产列表不一致）—— 先重跑 build_agent_cards.py")
+
+    # 通用事实的实测版本（写进 library.json.agent.facts_verified_on）
+    facts_verified = []
+    fp = repo / "agent" / "facts.json"
+    if fp.exists():
+        for f in json.loads(fp.read_text("utf-8")).get("facts", []):
+            for v in f.get("verified_on") or []:
+                if v not in facts_verified:
+                    facts_verified.append(v)
 
     # 资产清单里 catalog_id → 分类名（跳过根目录 catalog）
     uuid_name, order = {}, []
@@ -130,6 +146,20 @@ def main():
             (repo / name).write_text(new, encoding="utf-8", newline="\n")
             changed.append(name)
 
+    # 旧的最低版本号：版本升级时把页面正文里旧的版本串整体换成新值（版本只作数据，不靠手改）
+    old_min = None
+    _lp = repo / "library.json"
+    if _lp.exists():
+        try:
+            old_min = json.loads(_lp.read_text("utf-8")).get("blender_version_min")
+        except Exception:
+            old_min = None
+
+    def bump_ver(text):
+        if old_min and old_min != min_ver:
+            return text.replace(old_min, min_ver)
+        return text
+
     # ---- index.html ----
     p = repo / "index.html"
     t0 = p.read_text("utf-8")
@@ -140,7 +170,7 @@ def main():
     t = sub_once(t, r"(<tr><th>资产列表 SHA-256</th><td><code>)[0-9a-f]{64}(</code></td></tr>)", lambda m: m.group(1) + sha + m.group(2), "index.html SHA-256")
     if re.search(r'"description": "[^"]*个资产（[^）]*）', t):
         t = sub_once(t, r'("description": "[^"]*?\d+ 个资产（)[^）]*(）)', lambda m: m.group(1) + cats_dun + m.group(2), "index.html JSON-LD 描述")
-    save("index.html", t0, t)
+    save("index.html", t0, bump_ver(t))
 
     # ---- index.md ----
     p = repo / "index.md"
@@ -152,14 +182,14 @@ def main():
     t = sub_once(t, r"(\| Blender 最低版本 \| )[^|\n]+( \|)", lambda m: m.group(1) + min_ver + m.group(2), "index.md 最低版本")
     t = sub_once(t, r"(\| 更新时间 \| )[^|\n]+( \|)", lambda m: m.group(1) + day + m.group(2), "index.md 更新时间")
     t = sub_once(t, r"(\| 资产列表 SHA-256 \| )[0-9a-f]{64}( \|)", lambda m: m.group(1) + sha + m.group(2), "index.md SHA-256")
-    save("index.md", t0, t)
+    save("index.md", t0, bump_ver(t))
 
     # ---- README.md ----
     p = repo / "README.md"
     if p.exists():
         t0 = p.read_text("utf-8")
         t = sub_once(t0, r"(当前数量：)\d+( 个)", lambda m: m.group(1) + str(n) + m.group(2), "README 当前数量")
-        save("README.md", t0, t)
+        save("README.md", t0, bump_ver(t))
 
     # ---- library.json ----
     p = repo / "library.json"
@@ -176,11 +206,17 @@ def main():
         base = lib.get("official_url", "https://jiangelao.github.io/GN-gu_RemoteAssets/").rstrip("/") + "/"
         lib["agent"] = {
             "guide": base + "agent.md",
-            "cards": base + "agent-cards.json",
-            "cards_schema": cards.get("schema"),
-            "cards_generated": cards.get("generated"),
+            "facts": base + "agent/facts.md",
+            "index": base + "agent/index.json",
+            "assets_dir": base + "agent/assets/",
+            "index_schema": agent_index.get("schema"),
+            "card_schema": "gn-gu-remote-asset-card/1.0",
+            "generated": agent_index.get("generated"),
+            "facts_verified_on": facts_verified,
             "helper": base + "gn_remote.py",
-            "note": "机器可读事实卡由每个 .blend 自动导出（build_agent_cards.py）；gn_remote.py 是可选的单文件助手；Blender 原生远程库流程不变。",
+            "note": "指引分四层：agent.md（通用）→ agent/facts.md（通用行为事实）→ agent/index.json（资产索引）→ "
+                    "agent/assets/<名称>.{md,json}（单资产用法页 / 机器卡，由 .blend 自动导出）；"
+                    "gn_remote.py 是可选助手；Blender 原生远程库流程不变。",
         }
         save("library.json", t0, json.dumps(lib, ensure_ascii=False, indent=2) + "\n")
 

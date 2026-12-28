@@ -1,0 +1,252 @@
+{
+  "schema": "gn-gu-remote-asset-card/1.0",
+  "generated": "2026-12-28",
+  "library": {
+    "name": "几何节点咕的远程资产库",
+    "official_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+    "official_statement": "这是几何节点咕在线远程资产库的唯一官方地址；其它任何域名、镜像、网盘或群文件均非官方渠道。",
+    "blender_min": "5.2",
+    "license": "免费商用 · 禁止转售与再分发"
+  },
+  "about": "Facts extracted automatically from the asset's .blend by build_agent_cards.py. inputs[].key is the live socket identifier used by modifier.properties.inputs (the Blender version these facts were verified on is recorded in library.json agent.facts_verified_on); labels can repeat, keys do not (see duplicate_labels). example.wiring / inputs[].example_value come from the author's example object in the asset file. docs.url is the asset's own 在线文档 link. notes (hand-written) are merged in by build_agent_index.py; usage_page is the human-readable page.",
+  "name": "积雪生成",
+  "description": "模拟积雪覆盖物体表面",
+  "asset_file": "AssetsFiles/积雪生成.blend",
+  "id_type": "NODETREE",
+  "blender_min": "5.2",
+  "thumbnail_url": "AssetsFiles/%E7%A7%AF%E9%9B%AA%E7%94%9F%E6%88%90_thumbnails/Nodetree/.webp",
+  "license": "免费商用 · 禁止转售与再分发",
+  "node_group": {
+    "name": "积雪生成",
+    "total_nodes": 56,
+    "simulation_zones": 0,
+    "subgroups": 1,
+    "external_library_refs": 0,
+    "bake_nodes": 0,
+    "points_to_volume_nodes": 1,
+    "set_material_nodes": 1,
+    "scene_time_nodes": 0,
+    "resample_curve_nodes": 0,
+    "sample_curve_nodes": 0
+  },
+  "docs": {
+    "url": "https://jcnuryro873h.feishu.cn/docx/CM7bdZKwlocV1pxM4YYcbfHMnRb?from=from_copylink"
+  },
+  "host": {
+    "types": [
+      "MESH"
+    ],
+    "example_object": "Plane"
+  },
+  "example": {
+    "object": "Plane",
+    "type": "MESH",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions": [
+      2.0346,
+      2.037,
+      0.1821
+    ],
+    "data_name": "Plane",
+    "data_materials": [],
+    "modifier": "GeometryNodes",
+    "mesh": {
+      "vertices": 4,
+      "polygons": 1
+    }
+  },
+  "wiring": {
+    "Socket_9": {
+      "key": "Socket_9",
+      "label": "Material",
+      "kind": "material",
+      "name": "snow"
+    }
+  },
+  "unwired_id_inputs": [],
+  "materials_in_file": [
+    "snow"
+  ],
+  "collections_in_file": [],
+  "scene": {
+    "frame_current": 1,
+    "frame_start": 1,
+    "frame_end": 250,
+    "fps": 30,
+    "engine": "BLENDER_EEVEE",
+    "view_transform": "ACES 2.0",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": null,
+    "has_compositor": false,
+    "compositor_group": null,
+    "lights": []
+  },
+  "inputs": [
+    {
+      "key": "Socket_0",
+      "label": "Geometry",
+      "type": "geometry",
+      "socket_type": "NodeSocketGeometry",
+      "panel": "",
+      "description": "",
+      "default": null,
+      "example_value": null,
+      "role": "geometry"
+    },
+    {
+      "key": "Socket_17",
+      "label": "在线文档",
+      "type": "string",
+      "socket_type": "NodeSocketString",
+      "panel": "",
+      "description": "复制链接在浏览器中打开即可查看本资产的在线使用文档",
+      "default": "https://jcnuryro873h.feishu.cn/docx/CM7bdZKwlocV1pxM4YYcbfHMnRb?from=from_copylink",
+      "example_value": "https://jcnuryro873h.feishu.cn/docx/CM7bdZKwlocV1pxM4YYcbfHMnRb?from=from_copylink",
+      "role": "doc"
+    },
+    {
+      "key": "Socket_2",
+      "label": "探测系数",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "生成积雪的精度，值越小精度越高",
+      "default": 0.10000000149011612,
+      "example_value": 0.10000000149011612,
+      "min": 0.0,
+      "max": 0.20000000298023224,
+      "role": "param"
+    },
+    {
+      "key": "Socket_10",
+      "label": "保留物体",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "",
+      "description": "是否保留原物体",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_4",
+      "label": "积雪范围",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "生成积雪的范围",
+      "default": 0.08000000566244125,
+      "example_value": 0.08000000566244125,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_5",
+      "label": "积雪厚度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "",
+      "default": 0.07999999821186066,
+      "example_value": 0.07999999821186066,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_6",
+      "label": "精简系数",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "简化积雪的面数",
+      "default": 0.0,
+      "example_value": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_7",
+      "label": "平滑值",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "",
+      "description": "积雪的平滑值",
+      "default": 40,
+      "example_value": 20,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_8",
+      "label": "平滑权重",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "积雪的平滑程度；为1时完全平滑",
+      "default": 0.699999988079071,
+      "example_value": 0.6045225858688354,
+      "min": 0.0,
+      "max": 1.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_9",
+      "label": "Material",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "",
+      "description": "积雪的材质",
+      "default": "snow",
+      "example_value": "snow",
+      "role": "param"
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Geometry",
+      "key": "Socket_1",
+      "type": "geometry"
+    }
+  ],
+  "duplicate_labels": {},
+  "usage_page": "agent/assets/积雪生成.md",
+  "asset_url": "AssetsFiles/%E7%A7%AF%E9%9B%AA%E7%94%9F%E6%88%90.blend",
+  "size_bytes": 187957,
+  "sha256": "92751385d155a7a165357dc3f451a74787441c2da1c518c8dd5a260ec28df52d",
+  "category": "模拟类",
+  "notes": {
+    "summary": "给已有模型自动铺雪，换一个物体同样自动适配",
+    "tags": [
+      "雪",
+      "积雪",
+      "铺雪",
+      "表面",
+      "静态"
+    ],
+    "pitfalls": [
+      "追加后 Material 槽可能变成 None：按卡片 wiring 接 snow",
+      "只长在朝上、从正上方看得见的面；被上层物体挡住的表面不长雪",
+      "静态效果，不用播时间轴",
+      "旧版说明书里的「积雪交互 / Collection」参数在线上资产的接口里不存在——以卡片 inputs 为准"
+    ]
+  }
+}

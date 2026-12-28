@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""build_agent_cards.py — 从资产 .blend 自动导出机器可读使用卡 agent-cards.json。
+"""build_agent_cards.py — 从资产 .blend 自动导出机器可读使用卡（每个资产一个 JSON）。
 
 由 Blender 后台运行（需要 bpy）：
 
     blender -b --factory-startup --python build_agent_cards.py
 
+输出：`agent/assets/<资产名>.json`（每个资产一张卡，schema = gn-gu-remote-asset-card/1.0）。
+资产清单索引 `agent/index.json` 与用法页 `agent/assets/<资产名>.md` 由
+`build_agent_index.py`（纯 Python，不需要 Blender）生成。
+
 它不读任何人工维护的参数表：资产列表来自 `_v1/assets-*.json`（Blender 的
 asset_listing 生成），接口/示例接线/场景事实全部从每个资产 .blend 现读现写。
 新增资产只要进得了资产列表、文件里带作者示例物体（挂该资产节点组修改器），
-就会自动出现在 agent-cards.json 里；缺示例物体等硬条件会直接退出非 0，让
-publish.bat 停在上线前。
+就会自动出现在卡片里；缺示例物体等硬条件会直接退出非 0，让 publish.bat 停在上线前。
 
 用法参数（可选，写在 `--` 后）：
     --repo <目录>        仓库目录，默认本脚本所在目录
-    --out <文件名>       输出文件，默认 agent-cards.json
+    --out-dir <目录>     卡片输出目录（相对仓库），默认 agent/assets
     --no-write           只校验与打印摘要，不写文件
     --quiet              只打印最终一行结果
 
@@ -27,7 +30,8 @@ import hashlib
 from datetime import date
 from pathlib import Path
 
-SCHEMA = "gn-gu-remote-asset-cards/1.0"
+SCHEMA = "gn-gu-remote-asset-card/1.0"
+DEFAULT_OUT_DIR = "agent/assets"
 ID_KINDS = {
     "NodeSocketMaterial": "material",
     "NodeSocketObject": "object",
@@ -57,14 +61,14 @@ TYPES = {
 def parse_args():
     argv = sys.argv
     rest = argv[argv.index("--") + 1:] if "--" in argv else []
-    opts = {"repo": None, "out": "agent-cards.json", "write": True, "quiet": False}
+    opts = {"repo": None, "out_dir": DEFAULT_OUT_DIR, "write": True, "quiet": False}
     i = 0
     while i < len(rest):
         a = rest[i]
         if a == "--repo" and i + 1 < len(rest):
             opts["repo"] = rest[i + 1]; i += 2
-        elif a == "--out" and i + 1 < len(rest):
-            opts["out"] = rest[i + 1]; i += 2
+        elif a == "--out-dir" and i + 1 < len(rest):
+            opts["out_dir"] = rest[i + 1]; i += 2
         elif a == "--no-write":
             opts["write"] = False; i += 1
         elif a == "--quiet":
@@ -109,6 +113,36 @@ def count_simulation_zones(tree, _memo=None, _stack=None):
     _stack.discard(tree.name)
     _memo[tree.name] = total
     return total
+
+
+def reachable_groups(tree):
+    """从资产主节点组出发，收集所有能通过节点引用到达的子节点组（按名字去重，含主组自身）。"""
+    seen = {}
+    stack = [tree]
+    while stack:
+        t = stack.pop()
+        if t is None or t.name in seen:
+            continue
+        seen[t.name] = t
+        for n in t.nodes:
+            sub = getattr(n, "node_tree", None)
+            if sub is not None and sub is not t and sub.name not in seen:
+                stack.append(sub)
+    return list(seen.values())
+
+
+def duplicate_labels(inputs):
+    """同一资产里重复出现的界面标签（label 可重复，key 唯一）。"""
+    from collections import Counter
+    c = Counter(x["label"] for x in inputs if x.get("label"))
+    return {k: v for k, v in c.items() if v > 1}
+
+
+def safe_asset_filename(name):
+    bad = set('/\\:*?"<>|\n\r\t')
+    if not name or any(ch in bad for ch in name) or name.strip() != name:
+        raise ValueError(f"资产名不能用作文件名：{name!r}")
+    return name
 
 
 def jsonable(v):
@@ -204,9 +238,14 @@ def extract_for_asset(asset_entry, group_name, blend_path):
 
     # 节点特征
     node_types = [n.bl_idname for n in ng.nodes]
+    groups = reachable_groups(ng)
     features = {
         "total_nodes": len(ng.nodes),
         "simulation_zones": count_simulation_zones(ng),
+        "subgroups": max(0, len(groups) - 1),
+        # 可达子组里带 .library 指针（指向作者本机路径）的个数：>0 时追加进别的工程会留下库条目，
+        # 对应通用事实 F10「只 make_local()，绝不手动删 bpy.data.libraries」。
+        "external_library_refs": sum(1 for g in groups if getattr(g, "library", None) is not None),
         "bake_nodes": node_types.count("GeometryNodeBake"),
         "points_to_volume_nodes": node_types.count("GeometryNodePointsToVolume"),
         "set_material_nodes": node_types.count("GeometryNodeSetMaterial"),
@@ -364,6 +403,8 @@ def extract_for_asset(asset_entry, group_name, blend_path):
         "scene": scene_info,
         "inputs": inputs,
         "outputs": outputs,
+        "duplicate_labels": duplicate_labels(inputs),
+        "usage_page": f"agent/assets/{asset_entry['name']}.md",
     }
     return card
 
@@ -403,6 +444,11 @@ def main():
 
     cards, fatal, warns = [], [], []
     for a in assets:
+        try:
+            safe_asset_filename(a["name"])
+        except ValueError as e:
+            fatal.append(str(e))
+            continue
         rel = a["files"][0]
         fpath = repo / rel
         if not fpath.exists():
@@ -442,25 +488,29 @@ def main():
         cards.append(card)
 
     vers = [a.get("bl_versions", {}).get("min") for a in assets if a.get("bl_versions", {}).get("min")]
-    min_ver = max(vers, key=lambda v: tuple(int(t) for t in v.split("."))) if vers else "5.2"
-    out = {
-        "schema": SCHEMA,
-        "generated": date.today().isoformat(),
-        "library": {
-            "name": lib_meta.get("name", "几何节点咕的远程资产库"),
-            "official_url": lib_meta.get("official_url", "https://jiangelao.github.io/GN-gu_RemoteAssets/"),
-            "official_statement": lib_meta.get("official_statement", ""),
-            "blender_min": min_ver,
-            "license": lib_meta.get("license", ""),
-            "asset_count": len(cards),
-            "assets_index_sha256": hashlib.sha256(idx_path.read_bytes()).hexdigest(),
-        },
-        "about": "Facts extracted automatically from each asset .blend by build_agent_cards.py. "
-                 "inputs[].key is the live socket identifier used by Blender 5.2 modifier.properties.inputs; "
-                 "labels can repeat, keys do not. example.wiring / inputs[].example_value come from the author's "
-                 "example object in the asset file. docs.url is the asset's own 在线文档 link.",
-        "assets": cards,
+    if vers:
+        min_ver = max(vers, key=lambda v: tuple(int(t) for t in v.split(".")))
+    else:
+        min_ver = lib_meta.get("blender_version_min") or ""
+    if not min_ver:
+        fatal.append("读不到最低 Blender 版本（资产列表 bl_versions 与 library.json.blender_version_min 都为空）")
+
+    lib_header = {
+        "name": lib_meta.get("name", "几何节点咕的远程资产库"),
+        "official_url": lib_meta.get("official_url", "https://jiangelao.github.io/GN-gu_RemoteAssets/"),
+        "official_statement": lib_meta.get("official_statement", ""),
+        "blender_min": min_ver,
+        "license": lib_meta.get("license", ""),
     }
+    about = (
+        "Facts extracted automatically from the asset's .blend by build_agent_cards.py. "
+        "inputs[].key is the live socket identifier used by modifier.properties.inputs "
+        "(the Blender version these facts were verified on is recorded in library.json agent.facts_verified_on); "
+        "labels can repeat, keys do not (see duplicate_labels). example.wiring / inputs[].example_value come "
+        "from the author's example object in the asset file. docs.url is the asset's own 在线文档 link. "
+        "notes (hand-written) are merged in by build_agent_index.py; usage_page is the human-readable page."
+    )
+    generated = date.today().isoformat()
 
     if not opts["quiet"]:
         print(f"[cards] {len(cards)} assets · schema {SCHEMA}")
@@ -468,6 +518,7 @@ def main():
             feat = c["node_group"]
             print(f"  - {c['name']}: host={c['host']['types'] or '?'} inputs={len(c['inputs'])} "
                   f"wiring={len(c['wiring'])} sim={feat['simulation_zones']} vol={feat['points_to_volume_nodes']} "
+                  f"subgroups={feat['subgroups']} librefs={feat['external_library_refs']} "
                   f"docs={'yes' if c['docs'] else 'no'}")
         for w in warns:
             print("  [warn] " + w)
@@ -475,14 +526,26 @@ def main():
             print("  [FAIL] " + f)
 
     if fatal:
-        print(f"[FAIL] {len(fatal)} 项硬条件未满足，未写 agent-cards.json")
+        print(f"[FAIL] {len(fatal)} 项硬条件未满足，未写卡片")
         sys.exit(1)
 
     if opts["write"]:
-        outp = repo / opts["out"]
-        outp.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        out_dir = repo / opts["out_dir"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for c in cards:
+            doc = {"schema": SCHEMA, "generated": generated, "library": lib_header, "about": about}
+            doc.update(c)
+            outp = out_dir / (safe_asset_filename(c["name"]) + ".json")
+            outp.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        # 清掉已不在资产列表里的旧卡（资产被删/改名后遗留）
+        keep = {safe_asset_filename(c["name"]) + ".json" for c in cards}
+        for old in out_dir.glob("*.json"):
+            if old.name not in keep:
+                old.unlink()
+                if not opts["quiet"]:
+                    print(f"  [removed stale] {opts['out_dir']}/{old.name}")
         if not opts["quiet"]:
-            print(f"[ok] wrote {outp.name} ({outp.stat().st_size} B)")
+            print(f"[ok] wrote {len(cards)} cards -> {opts['out_dir']}/")
     else:
         print("[dry-run] --no-write，不写文件")
 

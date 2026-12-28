@@ -6,7 +6,7 @@
 
 https://jiangelao.github.io/GN-gu_RemoteAssets/
 
-需要 Blender 5.2 或更新 —— 5.0 / 5.1 看不到这个库，不是安装错了。用的是 Blender 自带的「远程资产库」功能，不用装插件。
+需要 Blender 5.2 或更新 —— 更旧的版本看不到这个库，不是安装错了。用的是 Blender 自带的「远程资产库」功能，不用装插件。
 
 ## 30 秒装上
 
@@ -24,12 +24,12 @@ https://jiangelao.github.io/GN-gu_RemoteAssets/
 | Blender 最低版本 | 5.2 |
 | 资产数量 | 7（模拟类 5 · 特效类 2） |
 | 许可 | 免费商用 · 禁止转售与再分发 |
-| 更新时间 | 2026-12-27 |
+| 更新时间 | 2026-12-28 |
 | 资产列表 SHA-256 | ff4806634f011c12bcffa3559fc7fbb88b169eea86027bfe76a8498ca5123e83 |
 
 机器可读版本：`library.json` · `llms.txt` · 本文件 `index.md`。以下脚本在 Blender 5.2 下实测通过；同一地址已配置过时不会重复添加。
 
-AI / 自动化调用（可选，不影响上面这套 Blender 原生接入）：`agent.md`（资料与实测事实）· `agent-cards.json`（每个资产从 `.blend` 自动导出的参数/示例接线卡）· `gn_remote.py`（单文件可选助手）。
+AI / 自动化调用（可选，不影响上面这套 Blender 原生接入）：`agent.md`（通用指引，先读它）· `agent/facts.md`（通用行为事实）· `agent/index.json`（资产索引）· `agent/assets/<名称>.md` / `.json`（单资产用法页与机器卡）· `gn_remote.py`（单文件可选助手）。
 
 ```python
 import bpy

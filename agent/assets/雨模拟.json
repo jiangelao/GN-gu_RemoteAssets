@@ -1,0 +1,629 @@
+{
+  "schema": "gn-gu-remote-asset-card/1.0",
+  "generated": "2026-12-28",
+  "library": {
+    "name": "几何节点咕的远程资产库",
+    "official_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+    "official_statement": "这是几何节点咕在线远程资产库的唯一官方地址；其它任何域名、镜像、网盘或群文件均非官方渠道。",
+    "blender_min": "5.2",
+    "license": "免费商用 · 禁止转售与再分发"
+  },
+  "about": "Facts extracted automatically from the asset's .blend by build_agent_cards.py. inputs[].key is the live socket identifier used by modifier.properties.inputs (the Blender version these facts were verified on is recorded in library.json agent.facts_verified_on); labels can repeat, keys do not (see duplicate_labels). example.wiring / inputs[].example_value come from the author's example object in the asset file. docs.url is the asset's own 在线文档 link. notes (hand-written) are merged in by build_agent_index.py; usage_page is the human-readable page.",
+  "name": "雨模拟",
+  "description": "模拟下雨、雨滴碰撞、水珠飞溅",
+  "asset_file": "AssetsFiles/雨模拟.blend",
+  "id_type": "NODETREE",
+  "blender_min": "5.2",
+  "thumbnail_url": "AssetsFiles/%E9%9B%A8%E6%A8%A1%E6%8B%9F_thumbnails/Nodetree/.webp",
+  "license": "免费商用 · 禁止转售与再分发",
+  "node_group": {
+    "name": "雨模拟",
+    "total_nodes": 85,
+    "simulation_zones": 2,
+    "subgroups": 13,
+    "external_library_refs": 8,
+    "bake_nodes": 0,
+    "points_to_volume_nodes": 0,
+    "set_material_nodes": 1,
+    "scene_time_nodes": 3,
+    "resample_curve_nodes": 0,
+    "sample_curve_nodes": 0
+  },
+  "docs": {
+    "url": "https://jcnuryro873h.feishu.cn/docx/PNd6d0FAfofhAsxuEh3cuE0HnFe?from=from_copylink"
+  },
+  "host": {
+    "types": [
+      "MESH"
+    ],
+    "example_object": "emitter"
+  },
+  "example": {
+    "object": "emitter",
+    "type": "MESH",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions": [
+      10.0,
+      10.0,
+      0.0
+    ],
+    "data_name": "Plane",
+    "data_materials": [],
+    "modifier": "GeometryNodes",
+    "mesh": {
+      "vertices": 4,
+      "polygons": 1
+    }
+  },
+  "wiring": {
+    "Socket_12": {
+      "key": "Socket_12",
+      "label": "雨滴材质",
+      "kind": "material",
+      "name": "rain"
+    },
+    "Socket_25": {
+      "key": "Socket_25",
+      "label": "Collection",
+      "kind": "collection",
+      "name": "交互集合",
+      "objects": [
+        "Plane.001",
+        "Suzanne"
+      ]
+    }
+  },
+  "unwired_id_inputs": [
+    {
+      "key": "Socket_26",
+      "label": "Object",
+      "kind": "object"
+    }
+  ],
+  "materials_in_file": [
+    "rain"
+  ],
+  "collections_in_file": [
+    "交互集合",
+    "水滴"
+  ],
+  "scene": {
+    "frame_current": 0,
+    "frame_start": 1,
+    "frame_end": 250,
+    "fps": 30,
+    "engine": "CYCLES",
+    "view_transform": "ACES 2.0",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": "Camera",
+    "has_compositor": false,
+    "compositor_group": null,
+    "lights": []
+  },
+  "inputs": [
+    {
+      "key": "Socket_0",
+      "label": "Geometry",
+      "type": "geometry",
+      "socket_type": "NodeSocketGeometry",
+      "panel": "",
+      "description": "",
+      "default": null,
+      "example_value": null,
+      "role": "geometry"
+    },
+    {
+      "key": "Socket_47",
+      "label": "在线文档",
+      "type": "string",
+      "socket_type": "NodeSocketString",
+      "panel": "",
+      "description": "复制链接在浏览器中打开即可查看本资产的在线使用文档",
+      "default": "https://jcnuryro873h.feishu.cn/docx/PNd6d0FAfofhAsxuEh3cuE0HnFe?from=from_copylink",
+      "example_value": "https://jcnuryro873h.feishu.cn/docx/PNd6d0FAfofhAsxuEh3cuE0HnFe?from=from_copylink",
+      "role": "doc"
+    },
+    {
+      "key": "Socket_12",
+      "label": "雨滴材质",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "",
+      "description": "",
+      "default": "rain",
+      "example_value": "rain",
+      "role": "param"
+    },
+    {
+      "key": "Socket_13",
+      "label": "隐藏发射器",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "",
+      "description": "",
+      "default": false,
+      "example_value": false,
+      "role": "param"
+    },
+    {
+      "key": "Socket_24",
+      "label": "交互几何体",
+      "type": "menu",
+      "socket_type": "NodeSocketMenu",
+      "panel": "",
+      "description": "",
+      "default": "集合",
+      "example_value": "集合",
+      "menu": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_25",
+      "label": "Collection",
+      "type": "collection",
+      "socket_type": "NodeSocketCollection",
+      "panel": "",
+      "description": "",
+      "default": null,
+      "example_value": "交互集合",
+      "role": "param"
+    },
+    {
+      "key": "Socket_26",
+      "label": "Object",
+      "type": "object",
+      "socket_type": "NodeSocketObject",
+      "panel": "",
+      "description": "",
+      "default": null,
+      "example_value": null,
+      "role": "param"
+    },
+    {
+      "key": "Socket_45",
+      "label": "Value",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "",
+      "default": 0.0,
+      "example_value": 23.866514205932617,
+      "role": "param"
+    },
+    {
+      "key": "Socket_46",
+      "label": "实现实例",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "",
+      "description": "将生成的雨滴赋予网格数据，是后续添加其它修改器或物理效果的必要条件。",
+      "default": true,
+      "example_value": false,
+      "role": "param"
+    },
+    {
+      "key": "Socket_44",
+      "label": "控制模式",
+      "type": "menu",
+      "socket_type": "NodeSocketMenu",
+      "panel": "动画控制",
+      "description": "方向的控制模式",
+      "default": "直接",
+      "example_value": "操控器",
+      "menu": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_43",
+      "label": "Position",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "动画控制",
+      "description": "选择器的位置",
+      "default": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "example_value": [
+        4.111398696899414,
+        -3.240870475769043,
+        4.111398696899414
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_6",
+      "label": "落雨方向",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "动画控制",
+      "description": "",
+      "default": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "example_value": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_7",
+      "label": "显示操控器",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "动画控制",
+      "description": "开启操控器控制落雨方向",
+      "default": false,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_8",
+      "label": "Density",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "动画控制",
+      "description": "雨的密度",
+      "default": 1.0,
+      "example_value": 1.2100000381469727,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_10",
+      "label": "速度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "动画控制",
+      "description": "雨的速度",
+      "default": 14.999999046325684,
+      "example_value": 14.999999046325684,
+      "min": -10000.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_27",
+      "label": "生命周期",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "动画控制",
+      "description": "雨滴持续存在的时间",
+      "default": 180,
+      "example_value": 120,
+      "min": 1,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_11",
+      "label": "动画起始帧",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "动画控制",
+      "description": "雨动画的起始帧数",
+      "default": 1,
+      "example_value": 30,
+      "min": 1,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_16",
+      "label": "半径",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "形状控制",
+      "description": "雨滴的半径",
+      "default": 0.009999999776482582,
+      "example_value": 0.009999999776482582,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_17",
+      "label": "长度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "形状控制",
+      "description": "雨滴的长度",
+      "default": 0.3600000739097595,
+      "example_value": 0.3600000739097595,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_20",
+      "label": "缩放",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "形状控制",
+      "description": "雨滴的缩放系数",
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "example_value": [
+        0.0,
+        0.19999998807907104,
+        0.0
+      ],
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_19",
+      "label": "随机缩放",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "形状控制 / 随机缩放",
+      "description": "",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_21",
+      "label": "最小值",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "形状控制 / 随机缩放",
+      "description": "",
+      "default": [
+        1.0,
+        1.0,
+        0.800000011920929
+      ],
+      "example_value": [
+        1.0,
+        1.0,
+        0.800000011920929
+      ],
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_22",
+      "label": "最大值",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "形状控制 / 随机缩放",
+      "description": "",
+      "default": [
+        1.0,
+        1.0,
+        1.2000000476837158
+      ],
+      "example_value": [
+        1.0,
+        1.0,
+        1.2000000476837158
+      ],
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_23",
+      "label": "随机种",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "形状控制 / 随机缩放",
+      "description": "",
+      "default": 0,
+      "example_value": 0,
+      "min": -2147483648,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_29",
+      "label": "生命周期",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "飞溅雨滴",
+      "description": "控制飞溅雨滴存在的时间(单位：帧)",
+      "default": 8,
+      "example_value": 8,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_30",
+      "label": "飞溅速度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "飞溅雨滴",
+      "description": "飞溅雨滴的飞溅速度",
+      "default": 0.4000000059604645,
+      "example_value": 0.4000000059604645,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_31",
+      "label": "密度",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "飞溅雨滴",
+      "description": "飞溅雨滴的密度",
+      "default": 15,
+      "example_value": 15,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_37",
+      "label": "缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "飞溅雨滴",
+      "description": "飞溅雨滴的缩放系数",
+      "default": 0.6000000238418579,
+      "example_value": 0.800000011920929,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_39",
+      "label": "随机缩放",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "飞溅雨滴 / 随机缩放",
+      "description": "",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_40",
+      "label": "最小值",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "飞溅雨滴 / 随机缩放",
+      "description": "",
+      "default": 0.4000000059604645,
+      "example_value": 0.6000000238418579,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_41",
+      "label": "最大值",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "飞溅雨滴 / 随机缩放",
+      "description": "",
+      "default": 0.800000011920929,
+      "example_value": 1.2000000476837158,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_42",
+      "label": "随机种",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "飞溅雨滴 / 随机缩放",
+      "description": "",
+      "default": 0,
+      "example_value": 0,
+      "min": -2147483648,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_33",
+      "label": "随机密度",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "飞溅雨滴 / 随机密度",
+      "description": "",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_34",
+      "label": "最小值",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "飞溅雨滴 / 随机密度",
+      "description": "",
+      "default": 10,
+      "example_value": 10,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_35",
+      "label": "最大值",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "飞溅雨滴 / 随机密度",
+      "description": "",
+      "default": 20,
+      "example_value": 20,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_36",
+      "label": "随机种",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "飞溅雨滴 / 随机密度",
+      "description": "",
+      "default": 0,
+      "example_value": 0,
+      "min": -2147483648,
+      "max": 2147483647,
+      "role": "param"
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Geometry",
+      "key": "Socket_1",
+      "type": "geometry"
+    }
+  ],
+  "duplicate_labels": {
+    "生命周期": 2,
+    "缩放": 2,
+    "随机缩放": 2,
+    "最小值": 3,
+    "最大值": 3,
+    "随机种": 3
+  },
+  "usage_page": "agent/assets/雨模拟.md",
+  "asset_url": "AssetsFiles/%E9%9B%A8%E6%A8%A1%E6%8B%9F.blend",
+  "size_bytes": 283126,
+  "sha256": "749a2736fab0dbd4b53790a38fe55eb9e92885484823893aadf19cf3a75847d4",
+  "category": "模拟类",
+  "notes": {
+    "summary": "表面自动落雨，打到指定物体溅起水花",
+    "tags": [
+      "雨",
+      "下雨",
+      "雨滴",
+      "水花",
+      "模拟"
+    ],
+    "pitfalls": [
+      "雨滴材质接 rain（雨滴与飞溅水珠共用）；交互集合示例接的是「交互集合」（Plane.001、Suzanne）；Object 输入示例为空",
+      "有 2 个模拟区：需逐帧预热",
+      "示例「动画起始帧」是 30（默认 1）：前面几帧看不到雨是正常的，到那一帧雨会直接出现在半空",
+      "示例控制模式是`操控器`并带 Position；默认是`直接` + 落雨方向",
+      "标签重复很多（最小值 / 最大值 / 随机种 各有 3 组）：写参数用 key 不要用 label"
+    ]
+  }
+}

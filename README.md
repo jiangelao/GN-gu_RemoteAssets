@@ -2,12 +2,12 @@
 
 免费的 Blender 几何节点资产。粘贴一行地址，它们直接出现在你的资产浏览器里；作者更新了，你这边自动拿到，不用重新下载。
 
-> **需要 Blender 5.2 或更新。** 5.0 / 5.1 看不到这个库，不是安装错了。
+> **需要 Blender 5.2 或更新。** 更旧的版本看不到这个库，不是安装错了。
 > 用的是 Blender 自带的「远程资产库」功能，不用装插件。
 
 **唯一官方地址：** https://jiangelao.github.io/GN-gu_RemoteAssets/ （其它任何域名、镜像、网盘或群文件均非官方渠道）
 
-机器可读：`library.json`（字段与校验值）· `llms.txt`（给 AI 的站点说明）· `index.md`（本页纯文本版） · `agent.md` / `agent-cards.json` / `gn_remote.py`（可选的 Agent 接入资料、从 .blend 自动导出的资产卡与单文件助手）
+机器可读：`library.json`（字段与校验值）· `llms.txt`（给 AI 的站点说明）· `index.md`（本页纯文本版） · `agent.md`（Agent 通用指引，先读它）· `agent/facts.md`（通用行为事实）· `agent/index.json`（资产索引）· `agent/assets/<名称>.{md,json}`（单资产用法页 / 机器卡）· `gn_remote.py`（单文件助手）· `MAINTAINING.md`（维护协议：新增资产 / 改文案 / 升版本 / 发布）
 
 ---
 

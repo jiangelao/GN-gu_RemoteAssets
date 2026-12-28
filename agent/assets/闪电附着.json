@@ -1,0 +1,597 @@
+{
+  "schema": "gn-gu-remote-asset-card/1.0",
+  "generated": "2026-12-28",
+  "library": {
+    "name": "几何节点咕的远程资产库",
+    "official_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+    "official_statement": "这是几何节点咕在线远程资产库的唯一官方地址；其它任何域名、镜像、网盘或群文件均非官方渠道。",
+    "blender_min": "5.2",
+    "license": "免费商用 · 禁止转售与再分发"
+  },
+  "about": "Facts extracted automatically from the asset's .blend by build_agent_cards.py. inputs[].key is the live socket identifier used by modifier.properties.inputs (the Blender version these facts were verified on is recorded in library.json agent.facts_verified_on); labels can repeat, keys do not (see duplicate_labels). example.wiring / inputs[].example_value come from the author's example object in the asset file. docs.url is the asset's own 在线文档 link. notes (hand-written) are merged in by build_agent_index.py; usage_page is the human-readable page.",
+  "name": "闪电附着",
+  "description": "游离电弧、电火花、电击模拟",
+  "asset_file": "AssetsFiles/闪电附着.blend",
+  "id_type": "NODETREE",
+  "blender_min": "5.2",
+  "thumbnail_url": "AssetsFiles/%E9%97%AA%E7%94%B5%E9%99%84%E7%9D%80_thumbnails/Nodetree/.webp",
+  "license": "免费商用 · 禁止转售与再分发",
+  "node_group": {
+    "name": "闪电附着",
+    "total_nodes": 275,
+    "simulation_zones": 3,
+    "subgroups": 6,
+    "external_library_refs": 6,
+    "bake_nodes": 0,
+    "points_to_volume_nodes": 0,
+    "set_material_nodes": 3,
+    "scene_time_nodes": 4,
+    "resample_curve_nodes": 2,
+    "sample_curve_nodes": 0
+  },
+  "docs": {
+    "url": "https://jcnuryro873h.feishu.cn/docx/LUxWdTShYoxYQkxDSrPcqNvHnuc?from=from_copylink"
+  },
+  "host": {
+    "types": [
+      "MESH"
+    ],
+    "example_object": "Plane"
+  },
+  "example": {
+    "object": "Plane",
+    "type": "MESH",
+    "location": [
+      -0.0002,
+      -0.0014,
+      -0.002
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions": [
+      2.0,
+      2.0,
+      3.3587
+    ],
+    "data_name": "Plane",
+    "data_materials": [
+      "touch_electricity"
+    ],
+    "modifier": "GeometryNodes",
+    "mesh": {
+      "vertices": 4,
+      "polygons": 1
+    }
+  },
+  "wiring": {
+    "Socket_7": {
+      "key": "Socket_7",
+      "label": "电弧材质",
+      "kind": "material",
+      "name": "electricity"
+    },
+    "Socket_28": {
+      "key": "Socket_28",
+      "label": "Object",
+      "kind": "object",
+      "name": "Sphere",
+      "target_type": "MESH"
+    },
+    "Socket_27": {
+      "key": "Socket_27",
+      "label": "Material",
+      "kind": "material",
+      "name": "touch_electricity"
+    },
+    "Socket_13": {
+      "key": "Socket_13",
+      "label": "粒子材质",
+      "kind": "material",
+      "name": "spark"
+    }
+  },
+  "unwired_id_inputs": [
+    {
+      "key": "Socket_30",
+      "label": "Collection",
+      "kind": "collection"
+    }
+  ],
+  "materials_in_file": [
+    "electricity",
+    "spark",
+    "touch_electricity"
+  ],
+  "collections_in_file": [],
+  "scene": {
+    "frame_current": 2,
+    "frame_start": 1,
+    "frame_end": 250,
+    "fps": 30,
+    "engine": "CYCLES",
+    "view_transform": "ACES 2.0",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": null,
+    "has_compositor": true,
+    "compositor_group": "Compositor Nodes",
+    "lights": []
+  },
+  "inputs": [
+    {
+      "key": "Socket_0",
+      "label": "Geometry",
+      "type": "geometry",
+      "socket_type": "NodeSocketGeometry",
+      "panel": "",
+      "description": "",
+      "default": null,
+      "example_value": null,
+      "role": "geometry"
+    },
+    {
+      "key": "Socket_36",
+      "label": "在线文档",
+      "type": "string",
+      "socket_type": "NodeSocketString",
+      "panel": "",
+      "description": "复制链接在浏览器中打开即可查看本资产的在线使用文档",
+      "default": "https://jcnuryro873h.feishu.cn/docx/LUxWdTShYoxYQkxDSrPcqNvHnuc?from=from_copylink",
+      "example_value": "https://jcnuryro873h.feishu.cn/docx/LUxWdTShYoxYQkxDSrPcqNvHnuc?from=from_copylink",
+      "role": "doc"
+    },
+    {
+      "key": "Socket_32",
+      "label": "仅闪电",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "",
+      "description": "是否仅保留闪电",
+      "default": false,
+      "example_value": false,
+      "role": "param"
+    },
+    {
+      "key": "Socket_35",
+      "label": "整体缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "闪电形态的整体缩放",
+      "default": 1.0,
+      "example_value": 1.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_33",
+      "label": "噪波强度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "表面电弧",
+      "description": "控制电弧的噪波强度",
+      "default": 0.5,
+      "example_value": 0.5,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_2",
+      "label": "电弧密度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "表面电弧",
+      "description": "电弧的分布密度",
+      "default": 1.0,
+      "example_value": 1.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_6",
+      "label": "电弧粗细",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "表面电弧",
+      "description": "",
+      "default": 0.7799999713897705,
+      "example_value": 0.7799999713897705,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_16",
+      "label": "电弧宽度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "表面电弧",
+      "description": "",
+      "default": 1.0,
+      "example_value": 1.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_31",
+      "label": "电弧高度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "表面电弧",
+      "description": "",
+      "default": 1.0,
+      "example_value": 1.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_3",
+      "label": "游离速度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "表面电弧",
+      "description": "电弧在物体表面的游离速度",
+      "default": 1.0,
+      "example_value": 1.5,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_4",
+      "label": "生命周期",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "表面电弧",
+      "description": "电弧的生命周期",
+      "default": 30,
+      "example_value": 20,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_5",
+      "label": "电弧亮度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "表面电弧",
+      "description": "电弧的亮度",
+      "default": 5.0,
+      "example_value": 1.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_17",
+      "label": "电弧颜色",
+      "type": "color",
+      "socket_type": "NodeSocketColor",
+      "panel": "表面电弧",
+      "description": "",
+      "default": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "example_value": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_7",
+      "label": "电弧材质",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "表面电弧",
+      "description": "",
+      "default": "electricity",
+      "example_value": "electricity",
+      "role": "param"
+    },
+    {
+      "key": "Socket_34",
+      "label": "噪波强度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "接触闪电",
+      "description": "控制接触闪电的噪波强度",
+      "default": 0.5,
+      "example_value": 0.5,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_29",
+      "label": "接触对象",
+      "type": "menu",
+      "socket_type": "NodeSocketMenu",
+      "panel": "接触闪电",
+      "description": "",
+      "default": "物体",
+      "example_value": "物体",
+      "menu": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_28",
+      "label": "Object",
+      "type": "object",
+      "socket_type": "NodeSocketObject",
+      "panel": "接触闪电",
+      "description": "",
+      "default": null,
+      "example_value": "Sphere",
+      "role": "param"
+    },
+    {
+      "key": "Socket_30",
+      "label": "Collection",
+      "type": "collection",
+      "socket_type": "NodeSocketCollection",
+      "panel": "接触闪电",
+      "description": "集合作为输入对象",
+      "default": null,
+      "example_value": null,
+      "role": "param"
+    },
+    {
+      "key": "Socket_20",
+      "label": "接触范围",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "接触闪电",
+      "description": "生成接触闪电的范围",
+      "default": 3.0,
+      "example_value": 4.099999904632568,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_22",
+      "label": "Density",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "接触闪电",
+      "description": "生成的接触闪电的密度",
+      "default": 1.0000001192092896,
+      "example_value": 1.470000147819519,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_24",
+      "label": "半径",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "接触闪电",
+      "description": "接触闪电的半径",
+      "default": 0.7999999523162842,
+      "example_value": 0.7999999523162842,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_23",
+      "label": "生命周期",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "接触闪电",
+      "description": "单个接触闪电的生命周期",
+      "default": 6,
+      "example_value": 6,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_25",
+      "label": "发光强度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "接触闪电",
+      "description": "接触闪电的发光强度",
+      "default": 10.0,
+      "example_value": 2.999999761581421,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_26",
+      "label": "颜色",
+      "type": "color",
+      "socket_type": "NodeSocketColor",
+      "panel": "接触闪电",
+      "description": "接触闪电的颜色",
+      "default": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "example_value": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_27",
+      "label": "Material",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "接触闪电",
+      "description": "接触闪电的材质",
+      "default": "touch_electricity",
+      "example_value": "touch_electricity",
+      "role": "param"
+    },
+    {
+      "key": "Socket_9",
+      "label": "粒子密度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "粒子出现的频率",
+      "default": 0.4000000059604645,
+      "example_value": 0.47979795932769775,
+      "min": 0.0,
+      "max": 1.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_12",
+      "label": "粒子缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "粒子的缩放系数",
+      "default": 1.399999976158142,
+      "example_value": 0.8299999833106995,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_11",
+      "label": "溅射速度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "粒子溅射时的初速度",
+      "default": 1.2999999523162842,
+      "example_value": 1.2299998998641968,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_10",
+      "label": "重力G",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "粒子所受的重力影响",
+      "default": -0.8999999761581421,
+      "example_value": -0.8999999761581421,
+      "min": -10000.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_15",
+      "label": "生命周期",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "粒子",
+      "description": "控制粒子存在的时间(单位：帧)",
+      "default": 30,
+      "example_value": 30,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_19",
+      "label": "粒子亮度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "",
+      "default": 1.0,
+      "example_value": 1.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_18",
+      "label": "粒子颜色",
+      "type": "color",
+      "socket_type": "NodeSocketColor",
+      "panel": "粒子",
+      "description": "",
+      "default": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "example_value": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_13",
+      "label": "粒子材质",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "粒子",
+      "description": "粒子的材质",
+      "default": "spark",
+      "example_value": "spark",
+      "role": "param"
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Geometry",
+      "key": "Socket_1",
+      "type": "geometry"
+    }
+  ],
+  "duplicate_labels": {
+    "噪波强度": 2,
+    "生命周期": 3
+  },
+  "usage_page": "agent/assets/闪电附着.md",
+  "asset_url": "AssetsFiles/%E9%97%AA%E7%94%B5%E9%99%84%E7%9D%80.blend",
+  "size_bytes": 289986,
+  "sha256": "eebbbe469866fcc1f6c5f151d434b6094e718f37e8fd38ddb9870106e521d83a",
+  "category": "特效类",
+  "notes": {
+    "summary": "电弧沿表面爬行、劈向附近物体并溅出电火花",
+    "tags": [
+      "电",
+      "闪电",
+      "电弧",
+      "电流",
+      "模拟",
+      "特效"
+    ],
+    "pitfalls": [
+      "3 个材质槽可能变成 None：按卡片 wiring 接 electricity（电弧）/ touch_electricity（接触闪电）/ spark（粒子）",
+      "有 3 个模拟区：需逐帧预热；部分帧没有电弧（示例帧 40 空、帧 6 有）——多扫几帧取有弧的帧",
+      "需要另一个网格物体当目标，且两物体表面最近距离不超过「接触范围」（默认 3 米），否则一条接触闪电也没有",
+      "示例 fps=30，目标示例是球体（Sphere）；示例带合成器辉光"
+    ]
+  }
+}

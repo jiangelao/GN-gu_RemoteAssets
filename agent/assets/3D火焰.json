@@ -1,0 +1,666 @@
+{
+  "schema": "gn-gu-remote-asset-card/1.0",
+  "generated": "2026-12-28",
+  "library": {
+    "name": "几何节点咕的远程资产库",
+    "official_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+    "official_statement": "这是几何节点咕在线远程资产库的唯一官方地址；其它任何域名、镜像、网盘或群文件均非官方渠道。",
+    "blender_min": "5.2",
+    "license": "免费商用 · 禁止转售与再分发"
+  },
+  "about": "Facts extracted automatically from the asset's .blend by build_agent_cards.py. inputs[].key is the live socket identifier used by modifier.properties.inputs (the Blender version these facts were verified on is recorded in library.json agent.facts_verified_on); labels can repeat, keys do not (see duplicate_labels). example.wiring / inputs[].example_value come from the author's example object in the asset file. docs.url is the asset's own 在线文档 link. notes (hand-written) are merged in by build_agent_index.py; usage_page is the human-readable page.",
+  "name": "3D火焰",
+  "description": "3D风格化火焰",
+  "asset_file": "AssetsFiles/3d火焰.blend",
+  "id_type": "NODETREE",
+  "blender_min": "5.2",
+  "thumbnail_url": "AssetsFiles/3d%E7%81%AB%E7%84%B0_thumbnails/Nodetree/3d.webp",
+  "license": "免费商用 · 禁止转售与再分发",
+  "node_group": {
+    "name": "3D火焰",
+    "total_nodes": 144,
+    "simulation_zones": 2,
+    "subgroups": 15,
+    "external_library_refs": 11,
+    "bake_nodes": 1,
+    "points_to_volume_nodes": 0,
+    "set_material_nodes": 3,
+    "scene_time_nodes": 1,
+    "resample_curve_nodes": 1,
+    "sample_curve_nodes": 0
+  },
+  "docs": {
+    "url": "https://jcnuryro873h.feishu.cn/docx/RXvjdwwdTozwK3xLCY5cqdJEnEh?from=from_copylink"
+  },
+  "host": {
+    "types": [
+      "MESH"
+    ],
+    "example_object": "Cube"
+  },
+  "example": {
+    "object": "Cube",
+    "type": "MESH",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions": [
+      1.1728,
+      1.163,
+      1.9164
+    ],
+    "data_name": "Cube",
+    "data_materials": [
+      "particle"
+    ],
+    "modifier": "GeometryNodes",
+    "mesh": {
+      "vertices": 8,
+      "polygons": 6
+    }
+  },
+  "wiring": {
+    "Socket_47": {
+      "key": "Socket_47",
+      "label": "Material",
+      "kind": "material",
+      "name": "fire"
+    },
+    "Socket_48": {
+      "key": "Socket_48",
+      "label": "Material",
+      "kind": "material",
+      "name": "fire2"
+    },
+    "Socket_36": {
+      "key": "Socket_36",
+      "label": "Material",
+      "kind": "material",
+      "name": "particle"
+    },
+    "Socket_28": {
+      "key": "Socket_28",
+      "label": "烟雾材质",
+      "kind": "material",
+      "name": "fsmoke"
+    }
+  },
+  "unwired_id_inputs": [
+    {
+      "key": "Socket_32",
+      "label": "交互物体",
+      "kind": "object"
+    },
+    {
+      "key": "Socket_33",
+      "label": "交互集合",
+      "kind": "collection"
+    }
+  ],
+  "materials_in_file": [
+    "fire",
+    "fire2",
+    "fsmoke",
+    "particle"
+  ],
+  "collections_in_file": [],
+  "scene": {
+    "frame_current": 33,
+    "frame_start": 1,
+    "frame_end": 250,
+    "fps": 30,
+    "engine": "BLENDER_EEVEE",
+    "view_transform": "ACES 2.0",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": "Camera",
+    "has_compositor": true,
+    "compositor_group": "Compositor Nodes",
+    "lights": []
+  },
+  "inputs": [
+    {
+      "key": "Socket_49",
+      "label": "在线文档",
+      "type": "string",
+      "socket_type": "NodeSocketString",
+      "panel": "",
+      "description": "复制链接在浏览器中打开即可查看本资产的在线使用文档",
+      "default": "https://jcnuryro873h.feishu.cn/docx/RXvjdwwdTozwK3xLCY5cqdJEnEh?from=from_copylink",
+      "example_value": "https://jcnuryro873h.feishu.cn/docx/RXvjdwwdTozwK3xLCY5cqdJEnEh?from=from_copylink",
+      "role": "doc"
+    },
+    {
+      "key": "Socket_42",
+      "label": "控制模式",
+      "type": "menu",
+      "socket_type": "NodeSocketMenu",
+      "panel": "风力",
+      "description": "方向的控制模式",
+      "default": "直接",
+      "example_value": "操控器",
+      "menu": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_38",
+      "label": "风力方向",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "风力",
+      "description": "风力的方向",
+      "default": [
+        2.200000047683716,
+        1.899999976158142,
+        0.5
+      ],
+      "example_value": [
+        2.200000047683716,
+        1.899999976158142,
+        0.5
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_43",
+      "label": "Position",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "风力",
+      "description": "选择器的位置",
+      "default": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "example_value": [
+        -4.755497932434082,
+        -4.149534225463867,
+        1.7350187301635742
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_44",
+      "label": "显示操控器",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "风力",
+      "description": "是否在透视视图中显示操控器",
+      "default": false,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_45",
+      "label": "隐藏值",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "风力",
+      "description": "该值应该隐藏，没有作用(仅仅为了让操控器显示出来)",
+      "default": 0.0,
+      "example_value": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_40",
+      "label": "风力大小",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "风力",
+      "description": "",
+      "default": 3.0,
+      "example_value": 3.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_39",
+      "label": "循环周期",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "风力",
+      "description": "风力的循环周期(单位：帧)",
+      "default": 120,
+      "example_value": 120,
+      "min": 1,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_11",
+      "label": "燃烧速度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "火焰",
+      "description": "火焰燃烧的速度",
+      "default": 2.5,
+      "example_value": 2.5,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_12",
+      "label": "形态随机种",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "火焰",
+      "description": "火焰形态的随机种",
+      "default": 52,
+      "example_value": 34,
+      "min": -2147483648,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_9",
+      "label": "主火焰",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "火焰 / 主火焰",
+      "description": "",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_47",
+      "label": "Material",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "火焰 / 主火焰",
+      "description": "主火焰材质",
+      "default": "fire",
+      "example_value": "fire",
+      "role": "param"
+    },
+    {
+      "key": "Socket_7",
+      "label": "形态缩放",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "火焰 / 主火焰",
+      "description": "主火焰形态的整体缩放",
+      "default": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "example_value": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_13",
+      "label": "缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "火焰 / 主火焰",
+      "description": "主火焰的噪波缩放",
+      "default": 5.800000190734863,
+      "example_value": 5.800000190734863,
+      "min": -1000.0,
+      "max": 1000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_6",
+      "label": "环绕火焰",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "火焰 / 环绕火焰",
+      "description": "",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_48",
+      "label": "Material",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "火焰 / 环绕火焰",
+      "description": "绕环火焰材质",
+      "default": "fire2",
+      "example_value": "fire2",
+      "role": "param"
+    },
+    {
+      "key": "Socket_4",
+      "label": "形态缩放",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "火焰 / 环绕火焰",
+      "description": "环绕火焰形态的整体缩放",
+      "default": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "example_value": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_14",
+      "label": "Scale",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "火焰 / 环绕火焰",
+      "description": "环绕火焰的噪波缩放",
+      "default": 15.0,
+      "example_value": 15.0,
+      "min": -1000.0,
+      "max": 1000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_16",
+      "label": "粒子",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "粒子",
+      "description": "",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_18",
+      "label": "Density",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "粒子的密度",
+      "default": 2.0,
+      "example_value": 2.0,
+      "min": 0.0,
+      "max": 100000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_21",
+      "label": "缩放系数",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "粒子的缩放系数",
+      "default": 1.2000000476837158,
+      "example_value": 1.2000000476837158,
+      "min": -10000.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_17",
+      "label": "生命周期",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "粒子",
+      "description": "粒子持续存在的帧数",
+      "default": 60,
+      "example_value": 60,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_19",
+      "label": "重力",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "模拟重力对粒子下落的影响",
+      "default": 0.8999999761581421,
+      "example_value": 0.8999999761581421,
+      "min": -10000.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_20",
+      "label": "升力",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "使粒子向上运动的力",
+      "default": 2.5,
+      "example_value": 2.5,
+      "min": -10000.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_36",
+      "label": "Material",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "粒子",
+      "description": "粒子的材质",
+      "default": "particle",
+      "example_value": "particle",
+      "role": "param"
+    },
+    {
+      "key": "Socket_23",
+      "label": "烟雾",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "烟雾",
+      "description": "",
+      "default": false,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_31",
+      "label": "交互方式",
+      "type": "menu",
+      "socket_type": "NodeSocketMenu",
+      "panel": "烟雾",
+      "description": "",
+      "default": "物体",
+      "example_value": "物体",
+      "menu": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_32",
+      "label": "交互物体",
+      "type": "object",
+      "socket_type": "NodeSocketObject",
+      "panel": "烟雾",
+      "description": "选择要交互的物体",
+      "default": null,
+      "example_value": null,
+      "role": "param"
+    },
+    {
+      "key": "Socket_33",
+      "label": "交互集合",
+      "type": "collection",
+      "socket_type": "NodeSocketCollection",
+      "panel": "烟雾",
+      "description": "选择要交互的集合",
+      "default": null,
+      "example_value": null,
+      "role": "param"
+    },
+    {
+      "key": "Socket_34",
+      "label": "Density",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "烟雾",
+      "description": "烟雾的密度",
+      "default": 20.0,
+      "example_value": 20.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_27",
+      "label": "半径",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "烟雾",
+      "description": "烟雾的细腻程度",
+      "default": 0.30000001192092896,
+      "example_value": 0.30000001192092896,
+      "min": 0.0,
+      "max": 1.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_46",
+      "label": "形态缩放",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "烟雾",
+      "description": "烟雾发射器的形态缩放",
+      "default": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "example_value": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_26",
+      "label": "生命周期",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "烟雾",
+      "description": "烟雾的持续存在时间",
+      "default": 60,
+      "example_value": 60,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_28",
+      "label": "烟雾材质",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "烟雾",
+      "description": "",
+      "default": "fsmoke",
+      "example_value": "fsmoke",
+      "role": "param"
+    },
+    {
+      "key": "Socket_25",
+      "label": "升力",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "烟雾 / 力场",
+      "description": "烟雾上升的力",
+      "default": 6.0,
+      "example_value": 6.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_24",
+      "label": "重力g",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "烟雾 / 力场",
+      "description": "烟雾颗粒所受到的重力",
+      "default": 0.8999999761581421,
+      "example_value": 0.8999999761581421,
+      "min": -10000.0,
+      "max": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_30",
+      "label": "湍流强度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "烟雾 / 力场",
+      "description": "湍流力场的强度",
+      "default": 3.0,
+      "example_value": 3.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_35",
+      "label": "随机种",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "烟雾 / 力场",
+      "description": "湍流力场的随机种",
+      "default": 41,
+      "example_value": 41,
+      "min": -2147483648,
+      "max": 2147483647,
+      "role": "param"
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Geometry",
+      "key": "Socket_1",
+      "type": "geometry"
+    }
+  ],
+  "duplicate_labels": {
+    "Material": 3,
+    "形态缩放": 3,
+    "Density": 2,
+    "生命周期": 2,
+    "升力": 2
+  },
+  "usage_page": "agent/assets/3D火焰.md",
+  "asset_url": "AssetsFiles/3d%E7%81%AB%E7%84%B0.blend",
+  "size_bytes": 312630,
+  "sha256": "cf33a3221da36fa833f53c576b6be270d8f35089238ef3bce641c0a2286c68ce",
+  "category": "模拟类",
+  "notes": {
+    "summary": "会自己烧、随风摆动的团团火焰，带环绕火舌和上升火星",
+    "tags": [
+      "火",
+      "火焰",
+      "燃烧",
+      "模拟",
+      "体积"
+    ],
+    "pitfalls": [
+      "追加后 4 个材质槽可能变成 None：按卡片 wiring 接 fire（主火焰）/ fire2（环绕火焰）/ particle（粒子）/ fsmoke（烟雾）",
+      "火星与烟雾是模拟（子组里共 2 个模拟区）：单帧跳过去只有新生状态，需逐帧预热",
+      "示例辉光来自合成器；不启用合成器也能渲染，但观感更暗",
+      "追加后子节点组带作者本机库指针（external_library_refs>0）：只 make_local()，别删 bpy.data.libraries",
+      "「烟雾」开关默认关（示例里是开的）；默认只有主火焰、环绕火焰、粒子在起作用"
+    ]
+  }
+}

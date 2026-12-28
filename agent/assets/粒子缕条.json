@@ -1,0 +1,303 @@
+{
+  "schema": "gn-gu-remote-asset-card/1.0",
+  "generated": "2026-12-28",
+  "library": {
+    "name": "几何节点咕的远程资产库",
+    "official_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+    "official_statement": "这是几何节点咕在线远程资产库的唯一官方地址；其它任何域名、镜像、网盘或群文件均非官方渠道。",
+    "blender_min": "5.2",
+    "license": "免费商用 · 禁止转售与再分发"
+  },
+  "about": "Facts extracted automatically from the asset's .blend by build_agent_cards.py. inputs[].key is the live socket identifier used by modifier.properties.inputs (the Blender version these facts were verified on is recorded in library.json agent.facts_verified_on); labels can repeat, keys do not (see duplicate_labels). example.wiring / inputs[].example_value come from the author's example object in the asset file. docs.url is the asset's own 在线文档 link. notes (hand-written) are merged in by build_agent_index.py; usage_page is the human-readable page.",
+  "name": "粒子缕条",
+  "description": "一缕丝带状的粒子，装饰特效",
+  "asset_file": "AssetsFiles/粒子缕条.blend",
+  "id_type": "NODETREE",
+  "blender_min": "5.2",
+  "thumbnail_url": "AssetsFiles/%E7%B2%92%E5%AD%90%E7%BC%95%E6%9D%A1_thumbnails/Nodetree/.webp",
+  "license": "免费商用 · 禁止转售与再分发",
+  "node_group": {
+    "name": "粒子缕条",
+    "total_nodes": 70,
+    "simulation_zones": 0,
+    "subgroups": 2,
+    "external_library_refs": 2,
+    "bake_nodes": 0,
+    "points_to_volume_nodes": 0,
+    "set_material_nodes": 1,
+    "scene_time_nodes": 3,
+    "resample_curve_nodes": 1,
+    "sample_curve_nodes": 1
+  },
+  "docs": {
+    "url": "https://jcnuryro873h.feishu.cn/docx/W1KDdCbj0ocgmCxZhXicSRqXnhb?from=from_copylink"
+  },
+  "host": {
+    "types": [
+      "CURVE"
+    ],
+    "example_object": "BézierCurve"
+  },
+  "example": {
+    "object": "BézierCurve",
+    "type": "CURVE",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions": [
+      7.7682,
+      8.6742,
+      2.7954
+    ],
+    "data_name": "BézierCurve",
+    "data_materials": [
+      "pa"
+    ],
+    "modifier": "GeometryNodes",
+    "curve": {
+      "dimensions": "3D",
+      "bevel_depth": 0.0,
+      "bevel_resolution": 4,
+      "fill_mode": "FULL",
+      "splines": 2,
+      "resolution_u": 12
+    }
+  },
+  "wiring": {},
+  "unwired_id_inputs": [],
+  "materials_in_file": [
+    "pa"
+  ],
+  "collections_in_file": [],
+  "scene": {
+    "frame_current": 0,
+    "frame_start": 1,
+    "frame_end": 360,
+    "fps": 30,
+    "engine": "CYCLES",
+    "view_transform": "ACES 2.0",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": null,
+    "has_compositor": true,
+    "compositor_group": "Compositor Nodes",
+    "lights": []
+  },
+  "inputs": [
+    {
+      "key": "Socket_0",
+      "label": "Geometry",
+      "type": "geometry",
+      "socket_type": "NodeSocketGeometry",
+      "panel": "",
+      "description": "",
+      "default": null,
+      "example_value": null,
+      "role": "geometry"
+    },
+    {
+      "key": "Socket_17",
+      "label": "在线文档",
+      "type": "string",
+      "socket_type": "NodeSocketString",
+      "panel": "",
+      "description": "复制链接在浏览器中打开即可查看本资产的在线使用文档",
+      "default": "https://jcnuryro873h.feishu.cn/docx/W1KDdCbj0ocgmCxZhXicSRqXnhb?from=from_copylink",
+      "example_value": "https://jcnuryro873h.feishu.cn/docx/W1KDdCbj0ocgmCxZhXicSRqXnhb?from=from_copylink",
+      "role": "doc"
+    },
+    {
+      "key": "Socket_6",
+      "label": "采样长度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "曲线路径的采样长度；值越小，曲线的细分就越高",
+      "default": 0.10000000149011612,
+      "example_value": 0.10000000149011612,
+      "min": 0.009999999776482582,
+      "role": "param"
+    },
+    {
+      "key": "Socket_15",
+      "label": "Radius",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "粒子半径",
+      "default": 0.004999999888241291,
+      "example_value": 0.004999999888241291,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_16",
+      "label": "长度系数",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "",
+      "description": "显示长度占曲线总长度的比例；每条样条各自按该比例沿自身路径修剪",
+      "default": 1.0,
+      "example_value": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_8",
+      "label": "移动速度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "粒子沿着曲线游走的速度(单位：m/s)",
+      "default": 0.6000000238418579,
+      "example_value": 1.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_9",
+      "label": "Count",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "粒子",
+      "description": "粒子沿曲线分布的密度",
+      "default": 200,
+      "example_value": 600,
+      "min": 0,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_14",
+      "label": "旋转角速度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子",
+      "description": "粒子沿着曲线路径旋转的角速度(度/s)",
+      "default": 6.2831854820251465,
+      "example_value": 6.2831854820251465,
+      "min": -10000.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_10",
+      "label": "偏移概率",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子 / 偏移",
+      "description": "粒子偏移曲线的概率",
+      "default": 0.40833330154418945,
+      "example_value": 0.35175877809524536,
+      "min": 0.0,
+      "max": 1.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_12",
+      "label": "Min",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子 / 偏移",
+      "description": "粒子偏移的最小值",
+      "default": 0.009999999776482582,
+      "example_value": 0.009999999776482582,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_13",
+      "label": "Max",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "粒子 / 偏移",
+      "description": "粒子偏移的最大值",
+      "default": 0.15000000596046448,
+      "example_value": 0.07999999821186066,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_2",
+      "label": "噪波缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "曲线置换",
+      "description": "Scale of the base noise octave",
+      "default": 0.6000000238418579,
+      "example_value": 0.6000000238418579,
+      "min": -1000.0,
+      "max": 1000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_4",
+      "label": "偏移步长",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "曲线置换",
+      "description": "噪波置换位置的偏移步长",
+      "default": 0.30000001192092896,
+      "example_value": 0.30000001192092896,
+      "role": "param"
+    },
+    {
+      "key": "Socket_5",
+      "label": "强度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "曲线置换",
+      "description": "置换强度",
+      "default": 1.239998459815979,
+      "example_value": 1.2400000095367432,
+      "min": -10000.0,
+      "max": 10000.0,
+      "role": "param"
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Geometry",
+      "key": "Socket_1",
+      "type": "geometry"
+    }
+  ],
+  "duplicate_labels": {},
+  "usage_page": "agent/assets/粒子缕条.md",
+  "asset_url": "AssetsFiles/%E7%B2%92%E5%AD%90%E7%BC%95%E6%9D%A1.blend",
+  "size_bytes": 177545,
+  "sha256": "965ba26b14250034416c44d98955e2eda6352faa2acef3347e7cb49ee49548b0",
+  "category": "特效类",
+  "notes": {
+    "summary": "沿着你画的曲线流动的发亮粒子带",
+    "tags": [
+      "粒子",
+      "曲线",
+      "缕条",
+      "光带",
+      "特效"
+    ],
+    "pitfalls": [
+      "宿主必须是曲线（CURVE），不能是网格；示例曲线的 bevel_depth=0，给曲线设了 bevel_depth>0 时渲染无输出（全黑）",
+      "示例曲线数据上挂材质 pa；卡片没有 wiring（不需要接 ID 输入）",
+      "示例的辉光来自合成器；单独挂修改器只有暗金粒子（不启用合成器也能渲染，但观感更暗）",
+      "加好后原本那条曲线会消失，只剩沿路线排布的粒子点——路线还在，只是换成粒子来显示"
+    ]
+  }
+}

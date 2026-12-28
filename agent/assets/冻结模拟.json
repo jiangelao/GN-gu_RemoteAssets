@@ -1,0 +1,523 @@
+{
+  "schema": "gn-gu-remote-asset-card/1.0",
+  "generated": "2026-12-28",
+  "library": {
+    "name": "几何节点咕的远程资产库",
+    "official_url": "https://jiangelao.github.io/GN-gu_RemoteAssets/",
+    "official_statement": "这是几何节点咕在线远程资产库的唯一官方地址；其它任何域名、镜像、网盘或群文件均非官方渠道。",
+    "blender_min": "5.2",
+    "license": "免费商用 · 禁止转售与再分发"
+  },
+  "about": "Facts extracted automatically from the asset's .blend by build_agent_cards.py. inputs[].key is the live socket identifier used by modifier.properties.inputs (the Blender version these facts were verified on is recorded in library.json agent.facts_verified_on); labels can repeat, keys do not (see duplicate_labels). example.wiring / inputs[].example_value come from the author's example object in the asset file. docs.url is the asset's own 在线文档 link. notes (hand-written) are merged in by build_agent_index.py; usage_page is the human-readable page.",
+  "name": "冻结模拟",
+  "description": "冻结模拟",
+  "asset_file": "AssetsFiles/冻结模拟.blend",
+  "id_type": "NODETREE",
+  "blender_min": "5.2",
+  "thumbnail_url": "AssetsFiles/%E5%86%BB%E7%BB%93%E6%A8%A1%E6%8B%9F_thumbnails/Nodetree/.webp",
+  "license": "免费商用 · 禁止转售与再分发",
+  "node_group": {
+    "name": "冻结模拟",
+    "total_nodes": 88,
+    "simulation_zones": 0,
+    "subgroups": 1,
+    "external_library_refs": 1,
+    "bake_nodes": 0,
+    "points_to_volume_nodes": 2,
+    "set_material_nodes": 2,
+    "scene_time_nodes": 0,
+    "resample_curve_nodes": 0,
+    "sample_curve_nodes": 0
+  },
+  "docs": {
+    "url": "https://jcnuryro873h.feishu.cn/docx/HZHhdR5z2oecagxeu8WcTJcanyd?from=from_copylink"
+  },
+  "host": {
+    "types": [
+      "MESH"
+    ],
+    "example_object": "Suzanne"
+  },
+  "example": {
+    "object": "Suzanne",
+    "type": "MESH",
+    "location": [
+      -1.741,
+      2.1766,
+      1.9889
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dimensions": [
+      2.704,
+      1.6007,
+      1.9111
+    ],
+    "data_name": "Suzanne",
+    "data_materials": [
+      "Material"
+    ],
+    "modifier": "GeometryNodes",
+    "mesh": {
+      "vertices": 507,
+      "polygons": 500
+    }
+  },
+  "wiring": {
+    "Socket_32": {
+      "key": "Socket_32",
+      "label": "Material",
+      "kind": "material",
+      "name": "icy"
+    }
+  },
+  "unwired_id_inputs": [],
+  "materials_in_file": [
+    "icy",
+    "Material"
+  ],
+  "collections_in_file": [
+    "冰晶"
+  ],
+  "scene": {
+    "frame_current": 27,
+    "frame_start": 1,
+    "frame_end": 250,
+    "fps": 30,
+    "engine": "CYCLES",
+    "view_transform": "ACES 2.0",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "camera": "Camera",
+    "has_compositor": false,
+    "compositor_group": null,
+    "lights": [
+      {
+        "name": "Area",
+        "type": "AREA",
+        "energy": 100.0,
+        "location": [
+          -3.1237,
+          3.9201,
+          3.8766
+        ],
+        "rotation_euler": [
+          -0.6828,
+          -0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "Area.001",
+        "type": "AREA",
+        "energy": 100.0,
+        "location": [
+          -4.8097,
+          0.3693,
+          0.1407
+        ],
+        "rotation_euler": [
+          2.2513,
+          -0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "key": "Socket_0",
+      "label": "Geometry",
+      "type": "geometry",
+      "socket_type": "NodeSocketGeometry",
+      "panel": "",
+      "description": "",
+      "default": null,
+      "example_value": null,
+      "role": "geometry"
+    },
+    {
+      "key": "Socket_39",
+      "label": "在线文档",
+      "type": "string",
+      "socket_type": "NodeSocketString",
+      "panel": "",
+      "description": "复制链接在浏览器中打开即可查看本资产的在线使用文档",
+      "default": "https://jcnuryro873h.feishu.cn/docx/HZHhdR5z2oecagxeu8WcTJcanyd?from=from_copylink",
+      "example_value": "https://jcnuryro873h.feishu.cn/docx/HZHhdR5z2oecagxeu8WcTJcanyd?from=from_copylink",
+      "role": "doc"
+    },
+    {
+      "key": "Socket_32",
+      "label": "Material",
+      "type": "material",
+      "socket_type": "NodeSocketMaterial",
+      "panel": "",
+      "description": "生成的冰的材质",
+      "default": "icy",
+      "example_value": "icy",
+      "role": "param"
+    },
+    {
+      "key": "Socket_31",
+      "label": "保留物体",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "",
+      "description": "",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_37",
+      "label": "冰层",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "冰层",
+      "description": "",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_25",
+      "label": "冰层密度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰层",
+      "description": "",
+      "default": 2000.0,
+      "example_value": 2000.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_26",
+      "label": "冰层厚度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰层",
+      "description": "",
+      "default": 0.05000000074505806,
+      "example_value": 0.05000000074505806,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_27",
+      "label": "置换纹理缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰层",
+      "description": "缩放用于置换的纹理",
+      "default": 7.5,
+      "example_value": 7.5,
+      "min": -1000.0,
+      "max": 1000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_28",
+      "label": "置换强调",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰层",
+      "description": "",
+      "default": 12.0,
+      "example_value": 12.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_29",
+      "label": "坠冰密度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰层",
+      "description": "下坠的冰层的密度系数",
+      "default": 6.600000381469727,
+      "example_value": 12.0,
+      "min": 0.0,
+      "max": 1000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_30",
+      "label": "坠落距离",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰层",
+      "description": "坠落冰层的下坠距离",
+      "default": 0.5199999809265137,
+      "example_value": 0.5099999308586121,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_22",
+      "label": "中心",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "冰层 / 范围控制",
+      "description": "选择器的中心位置",
+      "default": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "example_value": [
+        -0.941576361656189,
+        0.10854697227478027,
+        -0.01889944076538086
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_23",
+      "label": "半径",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰层 / 范围控制",
+      "description": "选择器的范围",
+      "default": 1.0,
+      "example_value": 0.8349999189376831,
+      "role": "param"
+    },
+    {
+      "key": "Socket_24",
+      "label": "手柄显示",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "冰层 / 范围控制",
+      "description": "在视图上显示手柄和选择器的范围",
+      "default": false,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_38",
+      "label": "冰晶",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "冰晶",
+      "description": "",
+      "default": true,
+      "example_value": true,
+      "role": "param"
+    },
+    {
+      "key": "Socket_13",
+      "label": "Density",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰晶",
+      "description": "生成的冰晶的密度",
+      "default": 500.0,
+      "example_value": 500.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_14",
+      "label": "Seed",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "冰晶",
+      "description": "冰晶分布的随机种",
+      "default": 4,
+      "example_value": 1,
+      "min": -2147483648,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_2",
+      "label": "Center",
+      "type": "vector",
+      "socket_type": "NodeSocketVector",
+      "panel": "冰晶 / 范围控制",
+      "description": "选择器的中心",
+      "default": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "example_value": [
+        -1.020477294921875,
+        -0.04755336046218872,
+        0.3785742521286011
+      ],
+      "role": "param"
+    },
+    {
+      "key": "Socket_3",
+      "label": "Radius",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰晶 / 范围控制",
+      "description": "选择器的大小",
+      "default": 1.0,
+      "example_value": 0.9999999403953552,
+      "role": "param"
+    },
+    {
+      "key": "Socket_9",
+      "label": "手柄显示",
+      "type": "bool",
+      "socket_type": "NodeSocketBool",
+      "panel": "冰晶 / 范围控制",
+      "description": "在视图上显示手柄和选择器的范围",
+      "default": false,
+      "example_value": false,
+      "role": "param"
+    },
+    {
+      "key": "Socket_15",
+      "label": "近端缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰晶 / 缩放控制",
+      "description": "距离选择器中心较近处冰晶的缩放系数",
+      "default": 0.9999999403953552,
+      "example_value": 1.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_16",
+      "label": "远端缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰晶 / 缩放控制",
+      "description": "距离选择器中心较近处冰晶的缩放系数",
+      "default": 0.0,
+      "example_value": 0.0,
+      "min": 0.0,
+      "max": 10000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_18",
+      "label": "噪波强度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰晶 / 缩放控制",
+      "description": "噪波纹理对冰晶缩放的影响程度",
+      "default": 0.20000004768371582,
+      "example_value": 0.24242424964904785,
+      "min": 0.0,
+      "max": 1.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_19",
+      "label": "噪波缩放",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰晶 / 缩放控制",
+      "description": "噪波纹理的缩放系数",
+      "default": 5.0,
+      "example_value": 5.0,
+      "min": -1000.0,
+      "max": 1000.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_20",
+      "label": "噪波随机种",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "冰晶 / 缩放控制",
+      "description": "噪波纹理的随机种",
+      "default": 0,
+      "example_value": 187,
+      "min": -2147483648,
+      "max": 2147483647,
+      "role": "param"
+    },
+    {
+      "key": "Socket_34",
+      "label": "Density",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰晶 / 薄冰层",
+      "description": "薄冰层的密度",
+      "default": 200.0,
+      "example_value": 200.0,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_36",
+      "label": "厚度",
+      "type": "float",
+      "socket_type": "NodeSocketFloat",
+      "panel": "冰晶 / 薄冰层",
+      "description": "薄冰层的厚度",
+      "default": 0.03999999910593033,
+      "example_value": 0.03999999910593033,
+      "min": 0.0,
+      "role": "param"
+    },
+    {
+      "key": "Socket_35",
+      "label": "Seed",
+      "type": "int",
+      "socket_type": "NodeSocketInt",
+      "panel": "冰晶 / 薄冰层",
+      "description": "薄冰层分布的随机种",
+      "default": 33,
+      "example_value": 33,
+      "min": -2147483648,
+      "max": 2147483647,
+      "role": "param"
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Geometry",
+      "key": "Socket_1",
+      "type": "geometry"
+    }
+  ],
+  "duplicate_labels": {
+    "手柄显示": 2,
+    "Density": 2,
+    "Seed": 2
+  },
+  "usage_page": "agent/assets/冻结模拟.md",
+  "asset_url": "AssetsFiles/%E5%86%BB%E7%BB%93%E6%A8%A1%E6%8B%9F.blend",
+  "size_bytes": 220938,
+  "sha256": "b51a47c25c7fd0ec3a847bed090e0e3e9b437ccc54878eb6373b46d2c9d92b49",
+  "category": "模拟类",
+  "notes": {
+    "summary": "在物体表面圈一块地方结冰：冰壳、朝下的垂冰、冰面上的小冰刺",
+    "tags": [
+      "冰",
+      "冻结",
+      "结冰",
+      "表面",
+      "静态"
+    ],
+    "pitfalls": [
+      "追加后 Material 槽可能变成 None：按卡片 wiring 接 icy（冰壳、薄冰层、冰刺共用一个材质）",
+      "冰层与冰晶各有独立的范围（中心 / 半径），要分别圈定；「手柄显示」定完范围记得关掉",
+      "静态效果，不用播时间轴；改参数实时生效",
+      "示例带 2 盏 Area 灯（示例灯光可沿用）"
+    ]
+  }
+}
