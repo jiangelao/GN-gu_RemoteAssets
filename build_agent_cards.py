@@ -405,6 +405,8 @@ def extract_for_asset(asset_entry, group_name, blend_path):
         "outputs": outputs,
         "duplicate_labels": duplicate_labels(inputs),
         "usage_page": f"agent/assets/{asset_entry['name']}.md",
+        # 导出这张卡所用的 Blender 版本（字段形状受版本影响；换版本重导后这里会变）
+        "extracted_with": bpy.app.version_string,
     }
     return card
 

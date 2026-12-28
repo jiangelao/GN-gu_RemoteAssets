@@ -336,6 +336,7 @@
   ],
   "duplicate_labels": {},
   "usage_page": "agent/assets/烟雾模拟.md",
+  "extracted_with": "5.2.0 LTS",
   "asset_url": "AssetsFiles/%E7%83%9F%E9%9B%BE%E6%A8%A1%E6%8B%9F.blend",
   "size_bytes": 186093,
   "sha256": "55842060dff97286033fc5f013c9b497829d9d777772713b857d426c1e80c4d2",

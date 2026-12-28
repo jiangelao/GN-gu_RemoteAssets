@@ -39,7 +39,7 @@ FACTS_END = "<!-- FACTS:END -->"
 BUDGETS = {
     "llms.txt": 3 * 1024,
     "agent.md": 6 * 1024,
-    "facts.md": 12 * 1024,
+    "facts.md": 16 * 1024,
     "index_per_entry": 450,
     "card": 20 * 1024,
     "usage_page": 8 * 1024,
@@ -47,6 +47,48 @@ BUDGETS = {
 
 VERSION_RE = re.compile(r"\b\d+\.\d+\b")
 COUNT_RE = re.compile(r"\d+\s*个资产")
+
+KIND_ORDER = {"rule": 0, "data": 0, "api": 1, "behavior": 1}
+KIND_LABEL = {
+    "rule": "规则（不随版本变）",
+    "data": "数据语义（不随版本变）",
+    "api": "接口（按版本自查）",
+    "behavior": "行为（按版本自查）",
+}
+APPLIES_RE = re.compile(r"^(>=|<=|>|<)?\s*(\d+(?:\.\d+)*)$")
+MINOR_RE = re.compile(r"^\d+\.\d+$")
+
+
+def _vt(s):
+    return tuple(int(x) for x in str(s).split("."))
+
+
+def parse_applies_to(expr):
+    """解析 variants.applies_to：`>=5.3` / `<=5.2` / `>5.3` / `<5.3` / `5.3`。返回 (op, tuple) 或 None。"""
+    m = APPLIES_RE.match(str(expr or "").strip())
+    if not m:
+        return None
+    return (m.group(1) or "=="), _vt(m.group(2))
+
+
+def version_matches(expr, version):
+    p = parse_applies_to(expr)
+    if p is None:
+        return False
+    op, t = p
+    v = _vt(version)
+    n = max(len(t), len(v))
+    tt = t + (0,) * (n - len(t))
+    vv = v + (0,) * (n - len(v))
+    if op == ">=":
+        return vv >= tt
+    if op == "<=":
+        return vv <= tt
+    if op == ">":
+        return vv > tt
+    if op == "<":
+        return vv < tt
+    return vv[:len(t)] == tt
 
 
 # ---------------------------------------------------------------------------
@@ -310,25 +352,62 @@ def render_usage_page(card, notes_meta, notes_sections, today):
 # 渲染：agent.md 的通用事实块
 # ---------------------------------------------------------------------------
 
-def render_facts_md(facts_doc, today):
+def _scope_label(f):
+    since = f.get("since")
+    until = f.get("until")
+    if not since:
+        return "不限定"
+    if until:
+        return f"{since}–{until}（{until} 起失效）"
+    return f"{since}+"
+
+
+def render_facts_md(facts_doc, today, lib_min=""):
+    versions = facts_doc.get("versions") or []
+    status_label = {"verified": "已全量实测", "partial": "部分复验", "untested": "未复验"}
     out = [
         f"<!-- 自动生成：build_agent_index.py · 源：agent/facts.json · {today} · 勿手改 -->",
         "",
         "# 通用行为事实（与具体资产无关）",
         "",
-        "> 每条带「触发」（什么时候适用）、「正文」、「自查」（运行时可做）、「实测版本」。",
-        "> 要动手（写 bpy / 调修改器 / 渲染）前读一遍；你的 Blender 版本比实测版本高时，先跑自查再依赖。",
+        "> 每条带「类型」「适用范围」「实测」「触发」「正文」「自查」，行为随版本不同的还有「版本变体」。",
+        "> 先看下面的**版本速查**：你的 Blender 没在实测列表里 → 只信规则类，接口/行为类先跑「自查」再依赖。",
         "> 资产级细节（哪个资产的坑、哪个参数怎么调）不在这里，在 `agent/assets/<名称>.md`。",
+        "> 机器可读源：`agent/facts.json`（字段 `kind` / `since` / `until` / `verified_on` / `variants`）。",
         "",
+        "## 版本速查",
+        "",
+        "| 你的 Blender | 状态 | 这份文件怎么用 |",
+        "|---|---|---|",
     ]
-    for f in facts_doc.get("facts", []):
+    for v in versions:
+        st = v.get("status", "")
+        use = v.get("note") or ("照用" if st == "verified" else "只信规则类；接口/行为类先自查")
+        out.append(f"| {v.get('blender', '')} | {status_label.get(st, st or '未登记')}（{v.get('checked', '—')}） | {md_cell(use)} |")
+    out.append("| 其他版本（未登记） | 未复验 | 只信「规则 / 数据语义」条；「接口 / 行为」条先跑该条「自查」；有「版本变体」时按你的版本选对应段，仍对不上就报告差异 |")
+    if lib_min:
+        out.append(f"| 低于 {lib_min} | 不支持 | 停：告诉用户 Blender 版本不够（`library.json.blender_version_min`） |")
+    out.append("")
+    out.append("## 事实（按版本相关性排序：先规则 / 数据，后接口 / 行为）")
+    out.append("")
+
+    facts = sorted(enumerate(facts_doc.get("facts", [])), key=lambda iv: (KIND_ORDER.get(iv[1].get("kind"), 1), iv[0]))
+    for _, f in facts:
+        kind = f.get("kind", "")
         ver = "、".join(f.get("verified_on") or [])
         out.append(f"- **{f['id']} {f['title']}**")
+        out.append(f"  - 类型：{KIND_LABEL.get(kind, kind)} · 适用范围：{_scope_label(f)} · 实测：{ver or ('不适用' if kind in ('rule', 'data') else '未实测')}")
         out.append(f"  - 触发：{f.get('trigger', '—')}")
         out.append(f"  - {f.get('text', '')}")
+        for v in (f.get("variants") or []):
+            line = f"  - 版本变体（{v.get('applies_to')}）：{v.get('text', '')}"
+            if v.get("check"):
+                line += f"（自查：{v['check']}）"
+            out.append(line)
         if f.get("check"):
             out.append(f"  - 自查：{f['check']}")
-        out.append(f"  - 实测版本：{ver or '—'}")
+        if ver:
+            out.append(f"  - 实测版本：{ver}")
     out.append("")
     return "\n".join(out)
 
@@ -351,14 +430,51 @@ def validate(repo, assets, files, cards, index, agent_md, facts_doc, warns):
     if COUNT_RE.search(agent_md):
         fails.append(f"agent.md 出现了资产数量写法：{COUNT_RE.findall(agent_md)}")
 
-    # 1b) facts.json 正文（手写，通用）：不许出现资产名；版本号只允许在 verified_on 里（数据）
+    # 1b) facts.json 正文（手写，通用）：不许出现资产名；版本号只允许在 verified_on / variants 里（数据）
     for f in facts_doc.get("facts", []):
         prose = " ".join(str(f.get(k, "")) for k in ("title", "trigger", "text", "check"))
         for n in names:
             if n in prose:
                 fails.append(f"agent/facts.json {f.get('id')} 出现了资产名「{n}」——资产级细节写到 agent/notes/")
         if VERSION_RE.search(prose):
-            fails.append(f"agent/facts.json {f.get('id')} 正文出现了版本号：{VERSION_RE.findall(prose)}（版本只写进 verified_on）")
+            fails.append(f"agent/facts.json {f.get('id')} 正文出现了版本号：{VERSION_RE.findall(prose)}（版本只写进 verified_on / variants）")
+        vprose = " ".join(str(v.get("text", "")) + " " + str(v.get("check", "")) for v in (f.get("variants") or []))
+        for n in names:
+            if n in vprose:
+                fails.append(f"agent/facts.json {f.get('id')} variants 出现了资产名「{n}」")
+
+    # 1c) facts.json 版本元数据（schema 1.1）：versions / kind / since / until / verified_on / variants
+    versions = [v.get("blender") for v in (facts_doc.get("versions") or [])]
+    if not versions:
+        fails.append("agent/facts.json 缺少 versions[]（已复验的 Blender 版本记录）")
+    if len(set(versions)) != len(versions):
+        fails.append(f"agent/facts.json versions[] 有重复版本：{versions}")
+    vset = set(versions)
+    seen_ids = set()
+    for f in facts_doc.get("facts", []):
+        fid = f.get("id")
+        if not fid or fid in seen_ids:
+            fails.append(f"agent/facts.json 事实 id 缺失或重复：{fid!r}")
+        seen_ids.add(fid)
+        kind = f.get("kind")
+        if kind not in KIND_LABEL:
+            fails.append(f"{fid}: kind 必须是 rule/data/api/behavior 之一，实际 {kind!r}")
+        for k in ("since", "until"):
+            val = f.get(k)
+            if val is not None and not MINOR_RE.match(str(val)):
+                fails.append(f"{fid}: {k} 必须是 null 或「主.次」形式（如 5.2），实际 {val!r}")
+        von = f.get("verified_on") or []
+        for v in von:
+            if v not in vset:
+                fails.append(f"{fid}: verified_on 写了未在 versions[] 登记的版本 {v!r}（先在 versions[] 加一行）")
+        variants = f.get("variants") or []
+        for i, v in enumerate(variants):
+            if not isinstance(v, dict) or parse_applies_to(v.get("applies_to")) is None:
+                fails.append(f"{fid}: variants[{i}].applies_to 必须是 >=x.y / <=x.y / >x.y / <x.y / x.y，实际 {v.get('applies_to')!r}")
+            if not str((v or {}).get("text") or "").strip():
+                fails.append(f"{fid}: variants[{i}].text 不能为空")
+        if kind in ("api", "behavior") and not von and not variants:
+            fails.append(f"{fid}: kind={kind} 的事实必须有 verified_on（已实测版本）或 variants（按版本变体）")
 
     # 3) 一致性：卡片 ↔ _v1 列表
     file_hash = {p: (f.get("hash", "").split(":")[-1].lower()) for p, f in files.items()}
@@ -481,6 +597,7 @@ def main():
             "host_types": (c.get("host") or {}).get("types") or [],
             "simulation": bool(ng.get("simulation_zones", 0)),
             "volume": bool(ng.get("points_to_volume_nodes", 0)),
+            "blender_min": c.get("blender_min") or "",
             "card": f"agent/assets/{name}.json",
             "usage": f"agent/assets/{name}.md",
         })
@@ -518,7 +635,7 @@ def main():
     if not facts_path.exists():
         die("缺少 agent/facts.json（通用事实源）")
     facts_doc = load_json(facts_path)
-    facts_md = render_facts_md(facts_doc, today)
+    facts_md = render_facts_md(facts_doc, today, lib.get("blender_version_min", ""))
 
     # 校验（对即将写出的内容做，--check 时也能拦住）
     fails = validate(repo, assets, files, cards, index, agent_md, facts_doc, warns)

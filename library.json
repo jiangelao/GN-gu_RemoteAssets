@@ -54,6 +54,9 @@
     "facts_verified_on": [
       "5.2.0 LTS"
     ],
+    "cards_extracted_with": [
+      "5.2.0 LTS"
+    ],
     "helper": "https://jiangelao.github.io/GN-gu_RemoteAssets/gn_remote.py",
     "note": "指引分四层：agent.md（通用）→ agent/facts.md（通用行为事实）→ agent/index.json（资产索引）→ agent/assets/<名称>.{md,json}（单资产用法页 / 机器卡，由 .blend 自动导出）；gn_remote.py 是可选助手；Blender 原生远程库流程不变。"
   }

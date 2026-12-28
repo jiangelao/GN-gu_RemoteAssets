@@ -108,14 +108,21 @@ def main():
             if c.get("asset_file") != rel or c.get("sha256") != file_hash.get(rel):
                 die(f"{name} 的 agent/assets 卡片已过期（.blend 哈希与资产列表不一致）—— 先重跑 build_agent_cards.py")
 
-    # 通用事实的实测版本（写进 library.json.agent.facts_verified_on）
+    # 通用事实的实测版本（写进 library.json.agent.facts_verified_on）—— 从 facts.json 的 versions[] 派生
     facts_verified = []
+    cards_extracted_with = []
     fp = repo / "agent" / "facts.json"
     if fp.exists():
-        for f in json.loads(fp.read_text("utf-8")).get("facts", []):
-            for v in f.get("verified_on") or []:
-                if v not in facts_verified:
-                    facts_verified.append(v)
+        fdoc = json.loads(fp.read_text("utf-8"))
+        for v in fdoc.get("versions") or []:
+            b = v.get("blender")
+            if b and v.get("status") in ("verified", "partial") and b not in facts_verified:
+                facts_verified.append(b)
+    for a in assets:
+        c = json.loads((repo / "agent" / "assets" / f"{a['name']}.json").read_text("utf-8"))
+        ew = c.get("extracted_with")
+        if ew and ew not in cards_extracted_with:
+            cards_extracted_with.append(ew)
 
     # 资产清单里 catalog_id → 分类名（跳过根目录 catalog）
     uuid_name, order = {}, []
@@ -146,19 +153,7 @@ def main():
             (repo / name).write_text(new, encoding="utf-8", newline="\n")
             changed.append(name)
 
-    # 旧的最低版本号：版本升级时把页面正文里旧的版本串整体换成新值（版本只作数据，不靠手改）
-    old_min = None
-    _lp = repo / "library.json"
-    if _lp.exists():
-        try:
-            old_min = json.loads(_lp.read_text("utf-8")).get("blender_version_min")
-        except Exception:
-            old_min = None
-
-    def bump_ver(text):
-        if old_min and old_min != min_ver:
-            return text.replace(old_min, min_ver)
-        return text
+    # 版本只同步表格单元；正文不再写死版本，也不把最低版本当"实测版本"整段替换
 
     # ---- index.html ----
     p = repo / "index.html"
@@ -170,7 +165,7 @@ def main():
     t = sub_once(t, r"(<tr><th>资产列表 SHA-256</th><td><code>)[0-9a-f]{64}(</code></td></tr>)", lambda m: m.group(1) + sha + m.group(2), "index.html SHA-256")
     if re.search(r'"description": "[^"]*个资产（[^）]*）', t):
         t = sub_once(t, r'("description": "[^"]*?\d+ 个资产（)[^）]*(）)', lambda m: m.group(1) + cats_dun + m.group(2), "index.html JSON-LD 描述")
-    save("index.html", t0, bump_ver(t))
+    save("index.html", t0, t)
 
     # ---- index.md ----
     p = repo / "index.md"
@@ -182,14 +177,14 @@ def main():
     t = sub_once(t, r"(\| Blender 最低版本 \| )[^|\n]+( \|)", lambda m: m.group(1) + min_ver + m.group(2), "index.md 最低版本")
     t = sub_once(t, r"(\| 更新时间 \| )[^|\n]+( \|)", lambda m: m.group(1) + day + m.group(2), "index.md 更新时间")
     t = sub_once(t, r"(\| 资产列表 SHA-256 \| )[0-9a-f]{64}( \|)", lambda m: m.group(1) + sha + m.group(2), "index.md SHA-256")
-    save("index.md", t0, bump_ver(t))
+    save("index.md", t0, t)
 
     # ---- README.md ----
     p = repo / "README.md"
     if p.exists():
         t0 = p.read_text("utf-8")
         t = sub_once(t0, r"(当前数量：)\d+( 个)", lambda m: m.group(1) + str(n) + m.group(2), "README 当前数量")
-        save("README.md", t0, bump_ver(t))
+        save("README.md", t0, t)
 
     # ---- library.json ----
     p = repo / "library.json"
@@ -213,6 +208,7 @@ def main():
             "card_schema": "gn-gu-remote-asset-card/1.0",
             "generated": agent_index.get("generated"),
             "facts_verified_on": facts_verified,
+            "cards_extracted_with": cards_extracted_with,
             "helper": base + "gn_remote.py",
             "note": "指引分四层：agent.md（通用）→ agent/facts.md（通用行为事实）→ agent/index.json（资产索引）→ "
                     "agent/assets/<名称>.{md,json}（单资产用法页 / 机器卡，由 .blend 自动导出）；"

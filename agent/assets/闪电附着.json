@@ -573,6 +573,7 @@
     "生命周期": 3
   },
   "usage_page": "agent/assets/闪电附着.md",
+  "extracted_with": "5.2.0 LTS",
   "asset_url": "AssetsFiles/%E9%97%AA%E7%94%B5%E9%99%84%E7%9D%80.blend",
   "size_bytes": 289986,
   "sha256": "eebbbe469866fcc1f6c5f151d434b6094e718f37e8fd38ddb9870106e521d83a",

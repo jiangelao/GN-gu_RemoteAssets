@@ -158,18 +158,62 @@ def find_asset(asset):
     return get_card(asset)
 
 
+def _numeric_version(v):
+    """把 '5.2.0 LTS' / '5.2' / '5.2.0' 统一成 (5, 2, 0) 这种可比较的元组。"""
+    parts = []
+    for p in str(v).split("."):
+        m = "".join(ch for ch in p if ch.isdigit())
+        parts.append(int(m) if m else 0)
+        if len(parts) == 3:
+            break
+    while len(parts) < 3:
+        parts.append(0)
+    return tuple(parts)
+
+
 def check_blender():
-    """对比当前 Blender 与 library.json.blender_version_min；返回 {ok, current, required}（不在 Blender 里时 current 为 None）。"""
-    req = str(get_library().get("blender_version_min", ""))
+    """对比当前 Blender 与 library.json：{ok, current, required, verified_on, verified, hint}。
 
-    def _t(v):
-        return tuple(int(p) for p in str(v).split(".") if p.isdigit())
-
-    cur = ".".join(str(x) for x in bpy.app.version[:3]) if bpy is not None else None
+    - ok：当前版本 >= blender_version_min
+    - verified：当前版本在 facts_verified_on（已实测过通用事实的版本）里
+    - 不在里面 → hint 提示先读 agent/facts.md 的版本速查、逐条跑自查
+    - 不在 Blender 里时 current/ok/verified 为 None
+    - 测试用：环境变量 GN_REMOTE_FAKE_VERSION 可覆盖 current（如 5.3.0）
+    """
+    lib = get_library()
+    req = str(lib.get("blender_version_min", ""))
+    verified_on = list((lib.get("agent") or {}).get("facts_verified_on") or [])
+    if os.environ.get("GN_REMOTE_FAKE_VERSION"):
+        cur = os.environ["GN_REMOTE_FAKE_VERSION"].strip()
+    else:
+        cur = ".".join(str(x) for x in bpy.app.version[:3]) if bpy is not None else None
     ok = None
+    verified = None
+    hint = ""
     if cur and req:
-        ok = _t(cur) >= _t(req)
-    return {"ok": ok, "current": cur, "required": req}
+        ok = _numeric_version(cur) >= _numeric_version(req)
+        verified = any(_numeric_version(cur) == _numeric_version(v) for v in verified_on)
+        if not ok:
+            hint = f"当前 Blender {cur} 低于最低版本 {req}：停，告诉用户先升级 Blender（见 library.json.blender_version_min）。"
+        elif not verified:
+            hint = (f"当前 Blender {cur} 不在已实测列表 {verified_on or '（空）'} 里："
+                    "只信 agent/facts.md 里的规则/数据类条目；接口/行为类条目先跑该条「自查」，"
+                    "有「版本变体」时按你的版本选对应段，仍对不上就报告差异。")
+    return {"ok": ok, "current": cur, "required": req,
+            "verified_on": verified_on, "verified": verified, "hint": hint}
+
+
+def _inputs_api(mod):
+    """取 mod.properties.inputs；拿不到时抛结构化错误（指向 agent/facts.md 的 F3 与版本速查）。"""
+    props = getattr(mod, "properties", None)
+    ins = getattr(props, "inputs", None) if props is not None else None
+    if ins is None:
+        raise RuntimeError(
+            "当前 Blender 的修改器参数接口不是 mod.properties.inputs（本助手按实测版接口写）。"
+            "先读 agent/facts.md 的「版本速查」与 F3（或用 mod.node_group.interface.items_tree 自查）；"
+            "若接口已变，请按 F3 更新 gn_remote.py。"
+        )
+    return ins
 
 
 # ----------------------------------------------------------------------------
@@ -457,7 +501,7 @@ def apply_asset(asset, target=None, overrides=None, match_example_host=True,
                     changes.append(f"curve.bevel_depth {old} -> {exb}（示例宿主值）")
 
     # 接参数：先 ID 接线（wiring），再 overrides
-    props = mod.properties.inputs
+    props = _inputs_api(mod)
     inputs_meta = card.get("inputs", [])
     by_key = {i["key"]: i for i in inputs_meta}
     final = {}

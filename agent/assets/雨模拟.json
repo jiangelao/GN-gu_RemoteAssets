@@ -605,6 +605,7 @@
     "随机种": 3
   },
   "usage_page": "agent/assets/雨模拟.md",
+  "extracted_with": "5.2.0 LTS",
   "asset_url": "AssetsFiles/%E9%9B%A8%E6%A8%A1%E6%8B%9F.blend",
   "size_bytes": 283126,
   "sha256": "749a2736fab0dbd4b53790a38fe55eb9e92885484823893aadf19cf3a75847d4",
